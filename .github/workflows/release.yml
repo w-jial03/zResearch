@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Run plugin tests
+        working-directory: packages/zresearch
+        run: npm test
+
+      - name: Build release assets
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./packages/zresearch/package.json').version")
+          if [ "v${VERSION}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package version ${VERSION}" >&2
+            exit 1
+          fi
+          echo "ZRESEARCH_VERSION=${VERSION}" >> "$GITHUB_ENV"
+          mkdir -p dist
+          (cd packages/zresearch && npm pack --pack-destination ../../dist)
+          (cd skills && zip -qr "../dist/zresearch-workflow-${VERSION}.zip" zresearch-workflow -x '*__pycache__*' '*.pyc')
+          (cd dist && sha256sum "zresearch-${VERSION}.tgz" "zresearch-workflow-${VERSION}.zip" > SHA256SUMS)
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            "dist/zresearch-${ZRESEARCH_VERSION}.tgz" \
+            "dist/zresearch-workflow-${ZRESEARCH_VERSION}.zip" \
+            dist/SHA256SUMS \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "zResearch ${GITHUB_REF_NAME}" \
+            --generate-notes \
+            --verify-tag
