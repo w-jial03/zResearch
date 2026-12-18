@@ -2,6 +2,8 @@
 
 可验证自动研究与本地项目交叉诊断引擎，工作流编号 **ZR-WF-001**，当前版本 **1.4.1**。
 
+> 在线产品页：[zResearch · 可验证的研究](https://w-jial03.github.io/zResearch/)
+
 > 本项目是非官方社区项目，与 DeepSeek 无隶属关系，也未获得其背书。DeepSeek Harness 是当前支持的运行宿主之一。
 
 ## 两种交付形态

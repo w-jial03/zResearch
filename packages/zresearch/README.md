@@ -4,6 +4,8 @@
 
 > 这是非官方社区插件，与 DeepSeek 无隶属关系，也未获得其背书。
 
+> 在线产品页：[zResearch · 可验证的研究](https://w-jial03.github.io/zResearch/)
+
 ---
 
 ## 核心能力（v1.4.1）
