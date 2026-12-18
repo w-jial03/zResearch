@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="zResearch">
+  <rect width="64" height="64" rx="12" fill="#f5f0e6"/>
+  <path d="M17 19h30L20 45h27" fill="none" stroke="#171512" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="22" cy="19" r="4" fill="#98291f"/>
+  <circle cx="42" cy="45" r="4" fill="#98291f"/>
+</svg>

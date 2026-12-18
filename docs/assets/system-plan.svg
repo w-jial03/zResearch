@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" role="img" aria-label="zResearch ZR-WF-001 系统平面图：从研究意图、Pre-Flight、三波次采集、证据底座、综合到校验封存">
+  <defs>
+    <marker id="sp-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#171512" />
+    </marker>
+  </defs>
+  <style>
+    text { fill: #171512; }
+    .serif { font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, Georgia, serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Consolas, "Liberation Mono", monospace; letter-spacing: .015em; }
+    .kicker { font-family: "JetBrains Mono", "SF Mono", Consolas, monospace; font-size: 10px; letter-spacing: .13em; fill: #98291f; }
+    .colhead { font-family: "JetBrains Mono", "SF Mono", Consolas, monospace; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+    .box { fill: #fbf7ee; stroke: #171512; stroke-width: 1; }
+    .dash { fill: #fbf7ee; stroke: #171512; stroke-width: 1; stroke-dasharray: 5 3; }
+    .title { font-size: 13.5px; font-weight: 700; }
+    .sub { font-size: 11.5px; fill: #332f28; }
+    .muted { font-size: 10.5px; fill: #635c50; }
+    .small { font-size: 9.5px; fill: #635c50; }
+    .rule { stroke: #171512; stroke-width: 1; fill: none; }
+    .soft { stroke: #bdb4a2; stroke-width: 1; fill: none; }
+    .arrow { fill: none; stroke: #171512; stroke-width: 1.1; marker-end: url(#sp-arrow); }
+    .red { fill: #98291f; }
+  </style>
+
+  <rect width="1100" height="620" fill="#f8f3e8" />
+  <text x="26" y="27" class="kicker">ZR-WF-001 · SYSTEM PLAN</text>
+  <text x="1074" y="27" text-anchor="end" class="kicker">PRE-FLIGHT → EVIDENCE → VERIFY → SEAL</text>
+  <line x1="26" y1="38" x2="1074" y2="38" class="rule" />
+
+  <!-- Column 1 -->
+  <text x="26" y="66" class="colhead">01 / INTENT + PRE-FLIGHT</text>
+  <text x="26" y="82" class="small">READ-ONLY · BEFORE ANY SEARCH</text>
+
+  <rect x="26" y="96" width="190" height="94" class="box" />
+  <text x="38" y="118" class="title">Intent &amp; Brief</text>
+  <text x="38" y="137" class="sub">topic · workspace M1/M2</text>
+  <text x="38" y="153" class="sub">objective · depth · max workers</text>
+  <text x="38" y="169" class="sub">stages · tiers · time window</text>
+
+  <rect x="26" y="202" width="190" height="98" class="box" />
+  <text x="38" y="224" class="title">Pre-Flight</text>
+  <text x="38" y="243" class="sub">6 core settings confirmed once</text>
+  <text x="38" y="259" class="sub">directory scan is read-only</text>
+  <text x="38" y="275" class="sub">M1: no local file access</text>
+  <text x="38" y="291" class="sub">M2: local profile enabled</text>
+
+  <rect x="26" y="312" width="190" height="86" class="dash" />
+  <text x="38" y="334" class="title">Route</text>
+  <text x="38" y="353" class="sub">M1 → Part I + Part III</text>
+  <text x="38" y="369" class="sub">M2 → D2 + X1 + Part II</text>
+  <text x="38" y="385" class="small">path stays empty for pure research</text>
+
+  <rect x="26" y="420" width="190" height="62" class="box" />
+  <text x="38" y="442" class="title">Seed Registry</text>
+  <text x="38" y="459" class="sub">466 open-web starting seeds</text>
+  <text x="38" y="474" class="small">S1–S9 + S* · domain hints</text>
+
+  <!-- Column 2 -->
+  <text x="236" y="66" class="colhead">02 / WEIGHTED CASCADE</text>
+  <text x="236" y="82" class="small">3 WAVES · STAGE-OWNED QUOTAS</text>
+
+  <rect x="236" y="96" width="198" height="68" class="box" />
+  <text x="248" y="116" class="title">Wave 1 · CORE</text>
+  <text x="248" y="133" class="sub">S1–S9 high-weight tracks</text>
+  <text x="248" y="149" class="small">quota Q_k · deep-read D_k</text>
+
+  <rect x="236" y="172" width="198" height="62" class="box" />
+  <text x="248" y="192" class="title">Wave 2 · SUPPORT</text>
+  <text x="248" y="210" class="sub">context and cross-checks</text>
+  <text x="248" y="225" class="small">bounded per-stage attention</text>
+
+  <rect x="236" y="242" width="198" height="62" class="box" />
+  <text x="248" y="262" class="title">Wave 3 · SCAN</text>
+  <text x="248" y="280" class="sub">cheap discovery and outliers</text>
+  <text x="248" y="295" class="small">optional stage gap logging</text>
+
+  <rect x="236" y="316" width="198" height="74" class="box" />
+  <text x="248" y="336" class="title">DEEP · R1 critic</text>
+  <text x="248" y="353" class="sub">contradiction / falsification</text>
+  <text x="248" y="369" class="sub">blind spot / M2 migration</text>
+  <text x="248" y="384" class="small red">follow-up evidence required</text>
+
+  <rect x="236" y="400" width="198" height="74" class="dash" />
+  <text x="248" y="420" class="title">XDOM · optional</text>
+  <text x="248" y="437" class="sub">cross-domain analogical transfer</text>
+  <text x="248" y="453" class="sub">mechanism → bottleneck mapping</text>
+  <text x="248" y="468" class="small">DEEP + explicit opt-in</text>
+
+  <!-- Column 3 -->
+  <text x="454" y="66" class="colhead">03 / EVIDENCE BASE</text>
+  <text x="454" y="82" class="small">PROVENANCE · HASH · LOCAL</text>
+
+  <rect x="454" y="96" width="190" height="98" class="box" />
+  <text x="466" y="118" class="title">D1 · Evidence</text>
+  <text x="466" y="137" class="sub">quote · metric · URL/DOI</text>
+  <text x="466" y="153" class="sub">RCS ≥ 5.0 · AUTH ≥ 5.5</text>
+  <text x="466" y="169" class="sub">Q_GRD ≥ 0.90</text>
+  <text x="466" y="185" class="small">evidence cards [S*-###]</text>
+
+  <rect x="454" y="206" width="190" height="82" class="box" />
+  <text x="466" y="228" class="title">SHA-256 snapshots</text>
+  <text x="466" y="247" class="sub">content-addressed raw text</text>
+  <text x="466" y="263" class="sub">engine_fetch / host_tool</text>
+  <text x="466" y="279" class="small">snapshot-bound DEEP cards</text>
+
+  <rect x="454" y="300" width="190" height="76" class="dash" />
+  <text x="466" y="322" class="title">D2 · Local profile</text>
+  <text x="466" y="341" class="sub">M2 only · file/line anchors</text>
+  <text x="466" y="357" class="sub">architecture · metrics · gaps</text>
+  <text x="466" y="372" class="small">privacy-filtered before storage</text>
+
+  <rect x="454" y="388" width="190" height="78" class="dash" />
+  <text x="466" y="410" class="title">X1 · Local cross-ID</text>
+  <text x="466" y="429" class="sub">D1 ⊗ D2 · opportunity / risk</text>
+  <text x="466" y="445" class="sub">gap · conflict · match</text>
+  <text x="466" y="461" class="small red">P_VAL = 1.00</text>
+
+  <!-- Column 4 -->
+  <text x="664" y="66" class="colhead">04 / SYNTHESIS</text>
+  <text x="664" y="82" class="small">FIXED THREE-FILE PACKAGE</text>
+
+  <rect x="664" y="96" width="180" height="72" class="box" />
+  <text x="676" y="116" class="title">Part I</text>
+  <text x="676" y="133" class="sub">field research report</text>
+  <text x="676" y="149" class="small">claims · comparison · outlook</text>
+
+  <rect x="664" y="178" width="180" height="72" class="dash" />
+  <text x="676" y="198" class="title">Part II · M2 only</text>
+  <text x="676" y="215" class="sub">project-fit advisory</text>
+  <text x="676" y="231" class="small">no local scan in M1</text>
+
+  <rect x="664" y="260" width="180" height="72" class="box" />
+  <text x="676" y="280" class="title">Part III</text>
+  <text x="676" y="297" class="sub">evidence ledger + gaps</text>
+  <text x="676" y="313" class="small">reviewable source appendix</text>
+
+  <rect x="664" y="344" width="180" height="96" class="box" />
+  <text x="676" y="366" class="title">Delivery</text>
+  <text x="676" y="385" class="sub">report.md / report.html</text>
+  <text x="676" y="401" class="sub">README.md / manifest.json</text>
+  <text x="676" y="417" class="small">SHA-256 seal on output files</text>
+  <text x="676" y="432" class="small">verification scorecard included</text>
+
+  <!-- Column 5 -->
+  <text x="864" y="66" class="colhead">05 / VERIFY + SEAL</text>
+  <text x="864" y="82" class="small">V1 · EXPLICIT PASS / FAIL</text>
+
+  <rect x="864" y="96" width="210" height="396" class="box" />
+  <text x="878" y="118" class="title">Verification Gate</text>
+  <text x="878" y="135" class="small">evaluated against captured evidence</text>
+
+  <line x1="878" y1="150" x2="1060" y2="150" class="soft" />
+  <text x="878" y="172" class="mono" font-size="11" font-weight="700">RCS / AUTH</text>
+  <text x="1060" y="172" text-anchor="end" class="small">RCS ≥ 5.0 · AUTH ≥ 5.5</text>
+
+  <line x1="878" y1="188" x2="1060" y2="188" class="soft" />
+  <text x="878" y="210" class="mono" font-size="11" font-weight="700">Q_GRD</text>
+  <text x="1060" y="210" text-anchor="end" class="small">≥ 0.90</text>
+
+  <line x1="878" y1="226" x2="1060" y2="226" class="soft" />
+  <text x="878" y="248" class="mono" font-size="11" font-weight="700">D_UTIL</text>
+  <text x="1060" y="248" text-anchor="end" class="small">≥ 0.80</text>
+
+  <line x1="878" y1="264" x2="1060" y2="264" class="soft" />
+  <text x="878" y="286" class="mono" font-size="11" font-weight="700">C_COV</text>
+  <text x="1060" y="286" text-anchor="end" class="small">≥ 0.65</text>
+
+  <line x1="878" y1="302" x2="1060" y2="302" class="soft" />
+  <text x="878" y="324" class="mono" font-size="11" font-weight="700">CITE_PREC</text>
+  <text x="1060" y="324" text-anchor="end" class="small">≥ 0.85 · 0 UNSUPPORTED</text>
+  <text x="878" y="340" class="small">DEEP claim audit</text>
+
+  <line x1="878" y1="356" x2="1060" y2="356" class="soft" />
+  <text x="878" y="378" class="mono" font-size="11" font-weight="700">P_VAL</text>
+  <text x="1060" y="378" text-anchor="end" class="small">1.00 for X1 (M2)</text>
+
+  <line x1="878" y1="394" x2="1060" y2="394" class="soft" />
+  <text x="878" y="416" class="mono" font-size="11" font-weight="700">MANIFEST</text>
+  <text x="1060" y="416" text-anchor="end" class="small">SHA-256 seal</text>
+
+  <text x="878" y="454" class="small">failed gates remain explicit; they are not</text>
+  <text x="878" y="469" class="small">converted into a “pass” narrative.</text>
+
+  <!-- Flow arrows -->
+  <path d="M 222 130 H 230" class="arrow" />
+  <path d="M 440 130 H 448" class="arrow" />
+  <path d="M 650 130 H 658" class="arrow" />
+  <path d="M 850 130 H 858" class="arrow" />
+
+  <path d="M 620 500 H 300" class="arrow" />
+  <text x="466" y="518" text-anchor="middle" class="small">A_k anchors flow forward into the next stage</text>
+
+  <line x1="26" y1="576" x2="1074" y2="576" class="soft" />
+  <text x="26" y="596" class="kicker">CONCEPTUAL REDRAW</text>
+  <text x="1074" y="596" text-anchor="end" class="small">based on the archived engineering blueprint · ZR-WF-001</text>
+</svg>

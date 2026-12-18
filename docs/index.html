@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zResearch — 可验证的研究 | ZR-WF-001</title>
+  <meta name="description" content="zResearch 是 DeepSeek Harness 的可验证自动研究插件：三波次检索、SHA-256 证据快照、引用与指标接地、DEEP 论断审计，以及原生 Web 工作台。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-strip">
+        <span>ZR-WF-001</span>
+        <span>2026 年 12 月 18 日 · 第 1.4.1 期</span>
+        <span>DeepSeek Harness Plugin</span>
+      </div>
+      <div class="masthead-brand">
+        <p class="wordmark">zResearch</p>
+        <span class="seal" aria-hidden="true">证</span>
+      </div>
+      <p class="masthead-tagline">A JOURNAL OF VERIFIABLE RESEARCH</p>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#method">方法</a>
+        <a href="#workflow">流程</a>
+        <a href="#ledger">算法</a>
+        <a href="#workbench">工作台</a>
+        <a href="#install">安装</a>
+        <a class="nav-external" href="https://github.com/w-jial03/zResearch">GitHub ↗</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="lead">
+        <div class="lead-copy">
+          <p class="kicker">THE LEAD <span>头条</span></p>
+          <h1 class="headline">可验证的研究，<br><em>不靠语气，靠证据。</em></h1>
+          <p class="deck">
+            zResearch 把 DeepSeek Harness 变成一间可审计的研究编辑室：三波次检索、SHA-256 证据快照、引用与指标接地，以及 DEEP 批判性追查。它不只是一次搜索，而是一份能退回到原文、指标与快照的研究包。
+          </p>
+          <div class="actions">
+            <a class="button button-primary" href="https://github.com/w-jial03/zResearch/releases/tag/v1.4.1">下载 v1.4.1</a>
+            <a class="button" href="https://github.com/w-jial03/zResearch">阅读源码</a>
+            <a class="text-link" href="preview.html">打开交互预览 ↗</a>
+          </div>
+          <p class="dateline">
+            <span>15 个原生 DSH 工具</span>
+            <span>4 个 Web 工作台槽位</span>
+            <span>Apache-2.0</span>
+          </p>
+        </div>
+
+        <aside class="lead-aside">
+          <nav class="box index-box" aria-label="本期要目">
+            <p class="box-title">本期要目 <span>INDEX</span></p>
+            <ol>
+              <li><a href="#method">三波次，不是一次性搜索</a><span>01</span></li>
+              <li><a href="#workflow">把研究拆成可核对的步骤</a><span>02</span></li>
+              <li><a href="#ledger">算法、门槛与封存契约</a><span>03</span></li>
+              <li><a href="#workbench">一间研究编辑室</a><span>04</span></li>
+              <li><a href="#install">安装，打开，开始</a><span>05</span></li>
+            </ol>
+          </nav>
+
+          <div class="box acquire-box">
+            <p class="box-title">获取 <span>ACQUIRE</span></p>
+            <pre><code>dsh plugin --profile web add ./zresearch-1.4.1.tgz</code></pre>
+            <a class="text-link" href="https://github.com/w-jial03/zResearch/releases/tag/v1.4.1">Release v1.4.1 ↗</a>
+          </div>
+        </aside>
+      </section>
+
+      <figure class="plate">
+        <a class="plate-link" href="assets/system-plan.svg" target="_blank" rel="noreferrer">
+          <img src="assets/system-plan.svg" alt="zResearch ZR-WF-001 系统平面图：从研究意图、Pre-Flight、三波次采集、证据底座、综合到校验封存">
+        </a>
+        <figcaption>
+          <span>PLATE I</span>
+          系统平面图。研究意图、Pre-Flight、三波次采集、证据底座、综合与三件套交付。
+          <em>概念示意 · 重绘自归档工程蓝图 · 点击放大</em>
+        </figcaption>
+      </figure>
+
+      <section class="section" id="method">
+        <div class="section-heading">
+          <span class="section-no">01</span>
+          <h2>三波次，不是一次性搜索。</h2>
+        </div>
+        <div class="triad">
+          <article>
+            <h3>先存证，再引用。</h3>
+            <p>
+              每个网页先落盘为 SHA-256 内容寻址快照，证据卡绑定快照与 provenance。引文不是模型的转述，而是可回查的原文片段；指标数字也要在局部上下文中出现。
+            </p>
+          </article>
+          <article>
+            <h3>门槛是硬的。</h3>
+            <p>
+              RCS / AUTH、引用与指标接地、DEEP 深读门槛、CITE_PREC 与 V1 校验共同决定结果。未达到门槛就显式失败，不把失败包装成结论。
+            </p>
+          </article>
+          <article>
+            <h3>M1 / M2 双模。</h3>
+            <p>
+              工作目录留空走 M1，不扫描本地文件；填入项目路径走 M2，构建本地资产画像与 X1 交叉矩阵，并在报告里加入 Part II 的演进建议。
+            </p>
+          </article>
+        </div>
+        <blockquote class="pullquote">
+          研究不是把搜索结果贴在一起。它应当能退回到原文、指标与快照。
+        </blockquote>
+      </section>
+
+      <section class="section" id="workflow">
+        <div class="section-heading">
+          <span class="section-no">02</span>
+          <h2>把研究拆成可核对的步骤。</h2>
+        </div>
+        <ol class="flow">
+          <li class="flow-item">
+            <span>01</span>
+            <strong>Pre-Flight</strong>
+            <small>六项确认 · 只读扫描</small>
+          </li>
+          <li class="flow-item">
+            <span>02</span>
+            <strong>Three Waves</strong>
+            <small>CORE → SUPPORT → SCAN</small>
+          </li>
+          <li class="flow-item">
+            <span>03</span>
+            <strong>DEEP R1</strong>
+            <small>批判性追查</small>
+          </li>
+          <li class="flow-item">
+            <span>04</span>
+            <strong>XDOM</strong>
+            <small>可选跨域启发</small>
+          </li>
+          <li class="flow-item">
+            <span>05</span>
+            <strong>Claim Audit</strong>
+            <small>DEEP · CITE_PREC ≥ 85%</small>
+          </li>
+          <li class="flow-item">
+            <span>06</span>
+            <strong>Verify &amp; Seal</strong>
+            <small>SHA-256 manifest</small>
+          </li>
+        </ol>
+        <div class="flow-notes">
+          <p>Pre-Flight 不会启动研究；它只读检查工作目录、模式、权重与来源配置。确认之后才创建运行目录。</p>
+          <p>DEEP 自动包含 R1 追查与 Claim Audit；XDOM 需要显式开启。V1 校验通过后才封存三件套报告与 manifest。</p>
+        </div>
+      </section>
+
+      <section class="section" id="ledger">
+        <div class="section-heading">
+          <span class="section-no">03</span>
+          <h2>算法账本。</h2>
+        </div>
+        <p class="section-intro">
+          所有可信度判断最终都要落回可计算的量。zResearch 把评分、接地、深读利用与封存门槛写进运行流程，并在 V1 中显式判定。
+        </p>
+        <div class="ledger-wrap">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Expression</th>
+                <th>Gate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>RCS</td>
+                <td>0.45 · REL + 0.35 · AUTH + 0.20 · REC</td>
+                <td>AUTH ≥ 5.5 · RCS ≥ 5.0</td>
+              </tr>
+              <tr>
+                <td>Q_GRD</td>
+                <td>verbatim quote match against the SHA-256 snapshot</td>
+                <td>≥ 0.90</td>
+              </tr>
+              <tr>
+                <td>D_UTIL</td>
+                <td>cited DEEP cards / all DEEP cards</td>
+                <td>≥ 0.80</td>
+              </tr>
+              <tr>
+                <td>C_COV</td>
+                <td>cited sentences / substantive sentences</td>
+                <td>≥ 0.65</td>
+              </tr>
+              <tr>
+                <td>CITE_PREC</td>
+                <td>(SUPPORTED + 0.5 × PARTIAL) / audited claims</td>
+                <td>≥ 0.85 · 0 UNSUPPORTED (DEEP)</td>
+              </tr>
+              <tr>
+                <td>X1 · P_VAL</td>
+                <td>local file/line anchors for D1 ⊗ D2</td>
+                <td>1.00 (M2)</td>
+              </tr>
+              <tr>
+                <td>DEEP snapshot</td>
+                <td>trusted capture + stage byte minimum</td>
+                <td>S2–S6 ≥ 2000B · S1/S7–S9 ≥ 800B</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ledger-note">
+          <strong>DEEP R1 / XDOM.</strong>
+          R1 追查需要至少 2 个追查目标和 3 张补证卡；XDOM 只对 DEEP 显式开启，至少 2 张跨域卡，每张都必须写明同构映射、转移假设和失败边界。它不是无边界的联想。
+        </p>
+        <figure class="plate">
+          <a class="plate-link" href="assets/stage-operator.svg" target="_blank" rel="noreferrer">
+            <img src="assets/stage-operator.svg" alt="zResearch 单阶段算子：阶段锚点与配额、R0 种子、检索、RCS/AUTH 门槛、SHA-256 快照、引用接地、D1 证据卡与 A_k 锚点" loading="lazy">
+          </a>
+          <figcaption>
+            <span>PLATE II</span>
+            单阶段算子。R0 种子 → RCS / AUTH → SHA-256 快照 → Q_GRD → D1 证据卡与 A_k 锚点。
+            <em>概念示意 · 重绘自归档工程蓝图 · 点击放大</em>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="workbench">
+        <div class="section-heading">
+          <span class="section-no">04</span>
+          <h2>一间研究编辑室。</h2>
+        </div>
+        <p class="section-intro">
+          zResearch 不做一个孤立的网站。它挂进 DeepSeek Harness 的四个原生槽位：
+        </p>
+        <div class="slot-grid">
+          <article class="slot">
+            <span>01</span>
+            <h3>会话顶栏</h3>
+            <p>从当前会话打开工作台，先读配置，再确认启动。</p>
+          </article>
+          <article class="slot">
+            <span>02</span>
+            <h3>侧栏底部</h3>
+            <p>全局入口：查看历史运行、当前进度与已封存的结果。</p>
+          </article>
+          <article class="slot">
+            <span>03</span>
+            <h3>输入区 Dock</h3>
+            <p>运行中的阶段与证据进度；完成后显示一次可回看的结果。</p>
+          </article>
+          <article class="slot">
+            <span>04</span>
+            <h3>工作台覆盖层</h3>
+            <p>配置与启动、波次进度、规格书与审计三个页签。</p>
+          </article>
+        </div>
+        <p class="workbench-link">
+          <a class="text-link" href="preview.html">打开交互式界面预览 ↗</a>
+        </p>
+      </section>
+
+      <section class="section" id="install">
+        <div class="section-heading">
+          <span class="section-no">05</span>
+          <h2>安装，打开，开始。</h2>
+        </div>
+        <div class="install-grid">
+          <article class="install-item">
+            <p class="kicker">DSH PLUGIN</p>
+            <h3>装进 DeepSeek Harness</h3>
+            <p>
+              从 Release 下载离线包，安装后在 Web 界面的会话顶栏或侧栏入口打开 zResearch。
+            </p>
+            <pre><code>dsh plugin --profile web add ./zresearch-1.4.1.tgz</code></pre>
+            <div class="install-links">
+              <a class="text-link" href="https://github.com/w-jial03/zResearch/releases/download/v1.4.1/zresearch-1.4.1.tgz">下载插件包 ↗</a>
+              <a class="text-link" href="https://github.com/w-jial03/zResearch">查看源码 ↗</a>
+            </div>
+          </article>
+          <article class="install-item">
+            <p class="kicker">AGENT SKILL</p>
+            <h3>带走一份可移植的 Skill</h3>
+            <p>
+              不依赖 DSH 的 Agent 可以直接使用 Python 3.6+ 的 Skill 版本；下载压缩包，按 SKILL.md 执行。
+            </p>
+            <pre><code>unzip zresearch-workflow-1.4.1.zip</code></pre>
+            <div class="install-links">
+              <a class="text-link" href="https://github.com/w-jial03/zResearch/releases/download/v1.4.1/zresearch-workflow-1.4.1.zip">下载 Skill 包 ↗</a>
+              <a class="text-link" href="https://github.com/w-jial03/zResearch/blob/main/skills/zresearch-workflow/SKILL.md">阅读 SKILL.md ↗</a>
+            </div>
+          </article>
+        </div>
+        <div class="version-note">
+          <p><strong>v1.4.1</strong> · 当前版本</p>
+          <p><a class="text-link" href="https://github.com/w-jial03/zResearch/blob/main/CHANGELOG.md">查看更新日志 ↗</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>zResearch 是非官方社区项目，与 DeepSeek 无隶属关系，也未获得其背书。</p>
+      <p><a class="text-link" href="https://github.com/w-jial03/zResearch">GitHub</a> · <a class="text-link" href="https://github.com/w-jial03/zResearch/releases">Releases</a> · Apache-2.0</p>
+    </footer>
+  </div>
+</body>
+</html>

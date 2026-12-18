@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" role="img" aria-label="zResearch 单阶段算子：从阶段锚点和配额，到 R0 种子、检索、RCS/AUTH 门槛、SHA-256 快照、引用接地和 D1 证据卡">
+  <defs>
+    <marker id="so-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#171512" />
+    </marker>
+  </defs>
+  <style>
+    text { fill: #171512; }
+    .serif { font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, Georgia, serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Consolas, "Liberation Mono", monospace; letter-spacing: .015em; }
+    .kicker { font-family: "JetBrains Mono", "SF Mono", Consolas, monospace; font-size: 10px; letter-spacing: .13em; fill: #98291f; }
+    .box { fill: #fbf7ee; stroke: #171512; stroke-width: 1; }
+    .op { font-family: "JetBrains Mono", "SF Mono", Consolas, monospace; font-size: 9.5px; letter-spacing: .08em; fill: #98291f; }
+    .title { font-size: 12.5px; font-weight: 700; }
+    .sub { font-size: 10.5px; fill: #332f28; }
+    .small { font-size: 9.5px; fill: #635c50; }
+    .red { fill: #98291f; }
+    .rule { stroke: #171512; stroke-width: 1; fill: none; }
+    .soft { stroke: #bdb4a2; stroke-width: 1; fill: none; }
+    .arrow { fill: none; stroke: #171512; stroke-width: 1.1; marker-end: url(#so-arrow); }
+  </style>
+
+  <rect width="1100" height="300" fill="#f8f3e8" />
+  <text x="26" y="27" class="kicker">ZR-WF-001 · STAGE OPERATOR</text>
+  <text x="1074" y="27" text-anchor="end" class="kicker">R0 SEEDS + Q_k → D1 EVIDENCE + A_k</text>
+  <line x1="26" y1="38" x2="1074" y2="38" class="rule" />
+
+  <!-- 01 -->
+  <rect x="26" y="72" width="158" height="148" class="box" />
+  <text x="38" y="95" class="op">IN</text>
+  <text x="38" y="119" class="serif title">A_{k-1} + W_k</text>
+  <text x="38" y="140" class="sub">previous anchors</text>
+  <text x="38" y="156" class="sub">stage weight + quota</text>
+  <text x="38" y="179" class="small">S_k ∈ active stages</text>
+  <text x="38" y="195" class="small">tier ∈ CORE|SUPPORT|SCAN</text>
+
+  <!-- 02 -->
+  <rect x="202" y="72" width="158" height="148" class="box" />
+  <text x="214" y="95" class="op">OP1</text>
+  <text x="214" y="119" class="serif title">Seed + discover</text>
+  <text x="214" y="140" class="sub">R0 curated seeds</text>
+  <text x="214" y="156" class="sub">stage-specific queries</text>
+  <text x="214" y="179" class="small">466 open-web starts</text>
+  <text x="214" y="195" class="small">anchor expansion A_{k-1}</text>
+
+  <!-- 03 -->
+  <rect x="378" y="72" width="158" height="148" class="box" />
+  <text x="390" y="95" class="op">OP2</text>
+  <text x="390" y="119" class="serif title">Retrieve</text>
+  <text x="390" y="140" class="sub">fetch / host capture</text>
+  <text x="390" y="156" class="sub">bounded per-stage rounds</text>
+  <text x="390" y="179" class="small">quota Q_k · deep D_k</text>
+  <text x="390" y="195" class="small">paywall → gap, not claim</text>
+
+  <!-- 04 -->
+  <rect x="554" y="72" width="158" height="148" class="box" />
+  <text x="566" y="95" class="op">OP3</text>
+  <text x="566" y="119" class="serif title">RCS / AUTH gate</text>
+  <text x="566" y="140" class="sub">0.45·REL + 0.35·AUTH</text>
+  <text x="566" y="156" class="sub">+ 0.20·REC</text>
+  <text x="566" y="179" class="small">RCS ≥ 5.0</text>
+  <text x="566" y="195" class="small red">AUTH ≥ 5.5</text>
+
+  <!-- 05 -->
+  <rect x="730" y="72" width="158" height="148" class="box" />
+  <text x="742" y="95" class="op">OP4</text>
+  <text x="742" y="119" class="serif title">SHA-256 snapshot</text>
+  <text x="742" y="140" class="sub">content-addressed raw text</text>
+  <text x="742" y="156" class="sub">provenance + section index</text>
+  <text x="742" y="179" class="small">DEEP needs trusted capture</text>
+  <text x="742" y="195" class="small">engine_fetch / host_tool</text>
+
+  <!-- 06 -->
+  <rect x="906" y="72" width="158" height="148" class="box" />
+  <text x="918" y="95" class="op">OP5</text>
+  <text x="918" y="119" class="serif title">Ground + card</text>
+  <text x="918" y="140" class="sub">verbatim quote + metric</text>
+  <text x="918" y="156" class="sub">Q_GRD ≥ 0.90</text>
+  <text x="918" y="179" class="small">D1 evidence card</text>
+  <text x="918" y="195" class="small red">output A_k anchors</text>
+
+  <!-- arrows -->
+  <path d="M 188 146 H 196" class="arrow" />
+  <path d="M 364 146 H 372" class="arrow" />
+  <path d="M 540 146 H 548" class="arrow" />
+  <path d="M 716 146 H 724" class="arrow" />
+  <path d="M 892 146 H 900" class="arrow" />
+
+  <!-- loop -->
+  <path d="M 985 220 V 238 H 105 V 220" class="arrow" />
+  <text x="550" y="258" text-anchor="middle" class="small">A_k anchors are handed to the next stage and bound into D1</text>
+
+  <line x1="26" y1="276" x2="1074" y2="276" class="soft" />
+  <text x="26" y="292" class="kicker">EVIDENCE FIRST</text>
+  <text x="1074" y="292" text-anchor="end" class="small">a missing source is logged as a gap · not invented</text>
+</svg>
