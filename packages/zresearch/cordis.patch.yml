@@ -1,0 +1,7 @@
+# Auto-mounted Cordis profile layer for zresearch (ZR-WF-001 v1.4).
+# Referenced by package.json -> dsh.bundle.patch so `dsh plugin add` and
+# DSH Web UI Plugin Manager automatically activate the plugin on install.
+
+- insert:
+    - id: zresearch
+      name: zresearch

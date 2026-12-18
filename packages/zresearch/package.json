@@ -1,0 +1,60 @@
+{
+  "name": "zresearch",
+  "version": "1.4.0",
+  "description": "Unofficial DeepSeek Harness plugin for autonomous research and local-project cross-identification (ZR-WF-001 v1.4): provenance-verified snapshots, stage-aware DEEP gates, strict quote/metric grounding, hash-bound BM25 claim audit, AUTH/RCS gates, CamelCase/freq P0 privacy wall, SHA-256 sealing, and a native --dsw-* Workbench UI.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./engine": "./lib/engine/engine.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "data",
+    "skills",
+    "locale",
+    "icon.svg",
+    "LICENSE",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node ./scripts/build-client.mjs",
+    "build:preview": "node ./scripts/build-preview.mjs",
+    "test": "node ./scripts/verify-plugin.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "zresearch",
+    "deep-research",
+    "verifiable-report",
+    "evidence-ledger"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-api-workspace-controller",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "dsh": "^0.3.0-rc.2"
+  }
+}

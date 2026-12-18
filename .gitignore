@@ -1,0 +1,39 @@
+# Node
+node_modules/
+coverage/
+
+# Build and release artifacts
+dist/
+*.tgz
+*.zip
+
+# zResearch run data (contains local paths, project profiling and source snapshots)
+**/.zresearch/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Large demo media belongs in GitHub Releases, not in Git history
+*.mp4
+*.mov
+*.webm
+
+# Local DSH profile state
+.dsh/

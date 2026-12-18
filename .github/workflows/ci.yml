@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 24]
+    defaults:
+      run:
+        working-directory: packages/zresearch
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Build generated assets
+        run: |
+          npm run build
+          npm run build:preview
+      - name: Ensure generated assets are committed
+        run: git diff --exit-code -- lib/client.js preview_ui.html
+      - name: Run plugin verification
+        run: npm test
+
+  skill:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: skills/zresearch-workflow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python modules
+        run: python3 -m py_compile scripts/zr_engine.py scripts/grounding_core.py scripts/render_spec_html.py
+      - name: Run Skill preflight smoke test
+        run: |
+          tmp="$(mktemp -d)"
+          python3 scripts/zr_engine.py preflight --workspace "$tmp" --topic "evidence grounded research" > /tmp/zr-preflight.txt
+          head -n 5 /tmp/zr-preflight.txt
+          rm -rf "$tmp"
+      - name: Ensure shared source directory is in sync
+        run: cmp references/source_directory.json ../../packages/zresearch/data/source_directory.json

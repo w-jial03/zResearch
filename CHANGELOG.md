@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+## [1.4.0] - 2026-12-18
+
+### Added
+
+- DSH native plugin with 15 `zr_*` tools, 4 Web UI slots, and a three-tab workbench.
+- Portable Python 3.6+ Skill with strict Pre-Flight confirmation and 3-wave execution.
+- Provenance-bound SHA-256 snapshots, strict quote and metric grounding, RCS/AUTH gates.
+- DEEP R1 critic follow-up, optional XDOM cross-domain transfer, and hash-bound claim audit.
+- M2 privacy firewall with filename, content, internal-domain, and secret blocking.
+- Fixed three-file report package and SHA-256 sealed manifest.
+
+### Changed
+
+- Consolidated the plugin and Skill into a monorepo with shared documentation and CI.
+- Renamed the project, plugin package, tool prefix, API prefix, run directory, and report branding to zResearch / ZR-WF-001.
+- Added DSH compatibility metadata, display locale files, an original icon, and Apache-2.0 licensing.
