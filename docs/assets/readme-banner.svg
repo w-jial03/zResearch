@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="zResearch — 可验证的研究，不靠语气，靠证据。ZR-WF-001 工作流">
+  <style>
+    text { fill: #171512; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Consolas, "Liberation Mono", monospace; letter-spacing: .13em; }
+    .serif { font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, Georgia, serif; }
+    .wordmark { font-family: Georgia, "Times New Roman", "Noto Serif CJK SC", serif; font-size: 122px; font-weight: 700; letter-spacing: -6px; }
+    .tagline { font-size: 27px; }
+    .small { font-size: 10px; letter-spacing: .13em; fill: #635c50; }
+    .red { fill: #98291f; }
+    .rule { stroke: #171512; stroke-width: 1; fill: none; }
+    .soft { stroke: #171512; stroke-width: 0.7; fill: none; opacity: .55; }
+  </style>
+
+  <rect width="1200" height="300" fill="#f5f0e6" />
+  <line x1="48" y1="34" x2="1152" y2="34" class="rule" />
+
+  <text x="50" y="26" class="mono small">ZR-WF-001</text>
+  <text x="600" y="26" text-anchor="middle" class="mono small">A JOURNAL OF VERIFIABLE RESEARCH</text>
+  <text x="1150" y="26" text-anchor="end" class="mono small">DEEPSEEK HARNESS PLUGIN</text>
+
+  <text x="47" y="155" class="wordmark">zResearch</text>
+
+  <text x="51" y="205" class="serif tagline">可验证的研究，<tspan class="red">不靠语气，靠证据。</tspan></text>
+
+  <g transform="translate(1100 48) rotate(-4)">
+    <rect width="58" height="58" fill="none" stroke="#98291f" stroke-width="2" />
+    <text x="29" y="39" text-anchor="middle" class="serif" font-size="29" font-weight="700" fill="#98291f">证</text>
+  </g>
+
+  <line x1="48" y1="232" x2="1152" y2="232" class="rule" />
+  <line x1="48" y1="236" x2="1152" y2="236" class="soft" />
+
+  <text x="50" y="258" class="mono small">PRE-FLIGHT → 3 WAVES → EVIDENCE → VERIFY → SEAL</text>
+  <text x="1150" y="258" text-anchor="end" class="mono small">v1.4.1 · APACHE-2.0</text>
+
+  <text x="50" y="283" class="mono small">M1 / M2</text>
+  <text x="600" y="283" text-anchor="middle" class="mono small">SHA-256 SNAPSHOTS · EVIDENCE GATES · DEEP AUDIT</text>
+  <text x="1150" y="283" text-anchor="end" class="mono small">w-jial03 / zResearch</text>
+</svg>

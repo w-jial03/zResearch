@@ -25,6 +25,16 @@ python3 -m py_compile scripts/zr_engine.py scripts/grounding_core.py scripts/ren
 tmp="$(mktemp -d)"
 python3 scripts/zr_engine.py preflight --workspace "$tmp" --topic "evidence grounded research"
 rm -rf "$tmp"
+
+# Skill init 冲突保护
+tmp="$(mktemp -d)"
+python3 scripts/zr_engine.py init --workspace "$tmp" --topic "collision smoke" --run-id ZR-CI --depth quick --stages S2 > /dev/null
+python3 scripts/zr_engine.py init --workspace "$tmp" --topic "collision smoke" --run-id ZR-CI --depth quick --stages S2 > /dev/null
+test "$(find "$tmp/.zresearch" -maxdepth 1 -type d -name 'run_ZR-CI*' | wc -l)" -eq 2
+rm -rf "$tmp"
+
+# 共享来源目录同步
+cmp references/source_directory.json ../../packages/zresearch/data/source_directory.json
 ```
 
 如果修改了 `src/client/`、UI 文案或 `package.json` 的版本号，必须同时提交重新生成的 `lib/client.js` 和 `preview_ui.html`。

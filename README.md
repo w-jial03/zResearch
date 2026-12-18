@@ -1,5 +1,21 @@
 # zResearch
 
+<a href="https://w-jial03.github.io/zResearch/">
+  <img src="docs/assets/readme-banner.svg" alt="zResearch — 可验证的研究，不靠语气，靠证据" width="100%">
+</a>
+
+<p>
+  <a href="https://github.com/w-jial03/zResearch/releases">
+    <img alt="Latest release" src="https://img.shields.io/github/v/release/w-jial03/zResearch?style=flat-square&amp;sort=semver">
+  </a>
+  <a href="https://github.com/w-jial03/zResearch/actions/workflows/ci.yml">
+    <img alt="CI" src="https://img.shields.io/github/actions/workflow/status/w-jial03/zResearch/ci.yml?branch=main&amp;style=flat-square">
+  </a>
+  <a href="LICENSE">
+    <img alt="License" src="https://img.shields.io/github/license/w-jial03/zResearch?style=flat-square">
+  </a>
+</p>
+
 可验证自动研究与本地项目交叉诊断引擎，工作流编号 **ZR-WF-001**，当前版本 **1.4.1**。
 
 > 在线产品页：[zResearch · 可验证的研究](https://w-jial03.github.io/zResearch/)
@@ -24,6 +40,8 @@
 
 先获取 GitHub Release 中的离线包，或从源码运行 `npm pack`：
 
+[下载 v1.4.1 离线包](https://github.com/w-jial03/zResearch/releases/download/v1.4.1/zresearch-1.4.1.tgz) · [全部 Releases](https://github.com/w-jial03/zResearch/releases)
+
 ```bash
 dsh plugin --profile web add ./zresearch-1.4.1.tgz
 dsh web
@@ -47,6 +65,13 @@ dsh web
 
 > 第一次运行会先显示严格只读的 6 项 Pre-Flight 确认清单，确认后才创建 `.zresearch/run_<id>/` 并开始检索。请在确认前检查工作目录模式：空目录走 M1 领域调研，非空目录走 M2 本地项目交叉诊断。
 
+## 两种运行模式
+
+| 模式 | 触发方式 | 是否读取本地文件 | 输出 |
+| --- | --- | --- | --- |
+| **M1** | 工作目录留空，或指向空目录 | 否 | Part I 领域调研 + Part III 证据原文库 |
+| **M2** | 工作目录填写非空项目路径 | 是，先经过 P0 隐私检查 | Part I + Part II 项目演进建议 + Part III 证据原文库 |
+
 ## 兼容性
 
 | 组件 | 已验证环境 | 说明 |
@@ -64,9 +89,19 @@ DSH 的运行时版本会继续演进；升级 DSH 后请先运行插件测试�
 - 严格引文与指标核验：Quote Grounding、数字边界与上下文校验。
 - DEEP 增强：自动 R1 批判性追查，可选 XDOM 跨领域同构启发，独立 Claim Audit。
 - M2 本地项目交叉诊断：文件名与内容级 P0 隐私墙，行号级本地事实校验。
+- 可计算的封存门槛：RCS / AUTH、Q_GRD、D_UTIL、C_COV、CITE_PREC、X1 P_VAL 都在 V1 中显式判定。
 - 固定 3 件套交付：`report.html`、`report.md`、`README.md`，并封存 `manifest.json`。
 
 详细能力见[插件 README](packages/zresearch/README.md)与 [Skill 执行协议](skills/zresearch-workflow/SKILL.md)。
+
+## 设计与算法
+
+两张从归档工程蓝图重绘的设计图：
+
+- [系统平面图](docs/assets/system-plan.svg)：输入、Pre-Flight、三波次、证据底座、综合与封存。
+- [单阶段算子](docs/assets/stage-operator.svg)：R0 种子、RCS / AUTH、SHA-256 快照、Q_GRD 与 D1 证据卡。
+
+完整设计、算法账本与交互预览见[在线产品页](https://w-jial03.github.io/zResearch/)。
 
 ## 安全与隐私
 
@@ -84,6 +119,7 @@ zResearch/
 │   └── zresearch/   # DSH 插件包
 ├── skills/
 │   └── zresearch-workflow/  # 通用 Agent Skill
+├── docs/                    # 产品页、设计图与发布清单
 ├── .github/workflows/       # CI
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
@@ -98,6 +134,7 @@ zResearch/
 # 插件（在仓库根目录）
 npm test
 npm run build
+npm run build:preview
 
 # Skill
 cd skills/zresearch-workflow
@@ -112,6 +149,15 @@ rm -rf "$tmp"
 ```
 
 `lib/client.js` 和 `preview_ui.html` 是生成文件；修改 `src/client/` 后请重新构建并提交更新。
+
+完整 CI 还会检查生成文件是否同步、Skill 的 init 冲突保护，以及共享来源目录是否一致。
+
+## 参与贡献
+
+- 普通 Bug 或功能建议：提 [GitHub Issue](https://github.com/w-jial03/zResearch/issues)。
+- 代码贡献：Fork 后提 Pull Request，先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- 安全问题：按 [SECURITY.md](SECURITY.md) 通过 Security Advisories 私下报告。
+- 不需要 CLA；贡献按 Apache-2.0 授权。
 
 ## 维护与发布
 

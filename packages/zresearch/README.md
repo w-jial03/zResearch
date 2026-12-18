@@ -1,5 +1,9 @@
 # zResearch (ZR-WF-001 · v1.4.1)
 
+<a href="https://w-jial03.github.io/zResearch/">
+  <img src="https://raw.githubusercontent.com/w-jial03/zResearch/main/docs/assets/readme-banner.svg" alt="zResearch — 可验证的研究，不靠语气，靠证据" width="100%">
+</a>
+
 面向 **DeepSeek Harness (DSH)** 的原生自动研究与本地项目演进对标插件——零 Python 依赖、零外部 npm 依赖、纯 Node ESM + 原生 `--dsw-*` Web UI 工作台。
 
 > 这是非官方社区插件，与 DeepSeek 无隶属关系，也未获得其背书。
@@ -33,7 +37,7 @@
 
 ### 方式一：GitHub Release 离线包（推荐）
 
-从 GitHub Release 下载 `.tgz` 后安装：
+从 [GitHub Release](https://github.com/w-jial03/zResearch/releases/tag/v1.4.1) 下载 `.tgz` 后安装：
 
 ```bash
 dsh plugin --profile web add ./zresearch-1.4.1.tgz
@@ -90,3 +94,6 @@ Apache License 2.0。详见 [`LICENSE`](LICENSE)。
 
 - [项目总览](../../README.md)
 - [通用 Agent Skill](../../skills/zresearch-workflow/SKILL.md)
+- [贡献指南](../../CONTRIBUTING.md)
+- [安全问题](../../SECURITY.md)
+- [GitHub Issues](https://github.com/w-jial03/zResearch/issues)
