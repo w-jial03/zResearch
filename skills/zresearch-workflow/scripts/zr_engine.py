@@ -39,7 +39,7 @@ try:
 except ImportError:
     fcntl = None
 
-VERSION = "1.4.0"
+VERSION = "1.4.1"
 
 DEFAULT_MAX_LOOPS = 2          # N1
 DEFAULT_COV_THRESHOLD = 0.65   # theta_cov

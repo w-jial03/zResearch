@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-18
+
 ### Fixed
 
 - Show Wave 4 in the pre-flight preview for every DEEP run, including R1 critic follow-up without cross-domain transfer.

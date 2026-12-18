@@ -1,4 +1,4 @@
-# zResearch (ZR-WF-001 · v1.4.0)
+# zResearch (ZR-WF-001 · v1.4.1)
 
 面向 **DeepSeek Harness (DSH)** 的原生自动研究与本地项目演进对标插件——零 Python 依赖、零外部 npm 依赖、纯 Node ESM + 原生 `--dsw-*` Web UI 工作台。
 
@@ -6,7 +6,7 @@
 
 ---
 
-## 核心能力（v1.4.0）
+## 核心能力（v1.4.1）
 
 1. **双模自动路由（`M1` 纯领域调研 vs `M2` 本地项目交叉诊断）**
    - 留空或空目录自动走 `M1`（严禁扫描本地文件，仅输出 Part I 领域调研 + Part III 证据原文库）；
@@ -34,7 +34,7 @@
 从 GitHub Release 下载 `.tgz` 后安装：
 
 ```bash
-dsh plugin --profile web add ./zresearch-1.4.0.tgz
+dsh plugin --profile web add ./zresearch-1.4.1.tgz
 dsh web
 ```
 

@@ -1,6 +1,6 @@
 # zResearch
 
-可验证自动研究与本地项目交叉诊断引擎，工作流编号 **ZR-WF-001**，当前版本 **1.4.0**。
+可验证自动研究与本地项目交叉诊断引擎，工作流编号 **ZR-WF-001**，当前版本 **1.4.1**。
 
 > 本项目是非官方社区项目，与 DeepSeek 无隶属关系，也未获得其背书。DeepSeek Harness 是当前支持的运行宿主之一。
 
@@ -23,7 +23,7 @@
 先获取 GitHub Release 中的离线包，或从源码运行 `npm pack`：
 
 ```bash
-dsh plugin --profile web add ./zresearch-1.4.0.tgz
+dsh plugin --profile web add ./zresearch-1.4.1.tgz
 dsh web
 ```
 

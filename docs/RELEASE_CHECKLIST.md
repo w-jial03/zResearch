@@ -27,7 +27,7 @@
 
 ## Publish
 
-- [ ] 创建版本 tag（例如 `v1.4.0`）。
+- [ ] 创建版本 tag（例如 `v1.4.1`）。
 - [ ] GitHub Release 附上插件 `.tgz`、Skill `.zip` 和脱敏演示链接。
 - [ ] npm 发布仅在包名确定后进行，且使用 `--access public`。
 - [ ] 发布后从全新 profile 按 README 重新安装验证一次。

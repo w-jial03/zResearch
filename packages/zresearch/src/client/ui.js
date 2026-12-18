@@ -1587,7 +1587,7 @@ export function createZResearchClient(React) {
           h("div", { className: "zr-brand" },
             h("span", { className: "zr-brand-icon" }, h(CompassIcon, { size: 15 })),
             h("span", { className: "zr-brand-title" }, "zResearch"),
-            h("span", { className: "zr-spec-tag" }, "ZR-WF-001 · v1.4")
+            h("span", { className: "zr-spec-tag" }, "ZR-WF-001 · v1.4.1")
           ),
           h("nav", { className: "zr-tabs", role: "tablist" },
             h("button", {
