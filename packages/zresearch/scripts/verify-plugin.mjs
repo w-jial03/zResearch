@@ -89,6 +89,16 @@ const pfDeepNoXdom = preflightWorkspace({ workspace: wsM1, topic: "语言模型�
 assert.equal(pfDeepNoXdom.critic_enabled, true);
 assert.equal(pfDeepNoXdom.cross_domain, false);
 assert.deepEqual(pfDeepNoXdom.subagent_plan.wave4, ["R1_CRITIC"], "DEEP without XDOM must still schedule Wave 4 R1");
+const pfCustomProfile = preflightWorkspace({
+  workspace: wsM1,
+  topic: "语言模型推理",
+  depth: "standard",
+  weight_profile: "custom",
+  weights: "S2:CORE,S3:SCAN"
+});
+assert.equal(pfCustomProfile.weight_profile, "custom");
+assert.equal(pfCustomProfile.stage_weights.S2.tier, "CORE");
+assert.equal(pfCustomProfile.stage_weights.S3.tier, "SCAN");
 // Explicit empty workspace string must ALWAYS run M1 even if storage_workspace has files!
 const wsNonEmptyStorage = path.join(tmpRoot, "ws_storage_desktop");
 fs.mkdirSync(wsNonEmptyStorage, { recursive: true });

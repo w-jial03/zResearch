@@ -8,6 +8,10 @@ All notable changes to this project are documented in this file.
 
 - Show Wave 4 in the pre-flight preview for every DEEP run, including R1 critic follow-up without cross-domain transfer.
 
+### Added
+
+- Add a `自定义` attention preset option so per-stage CORE/SUPPORT/SCAN selections can be used as a manual profile.
+
 ## [1.4.0] - 2026-12-18
 
 ### Added

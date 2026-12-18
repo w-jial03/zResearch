@@ -1744,6 +1744,7 @@ function createZResearchClient(React) {
     const cycleTier = (e, st) => {
       e.stopPropagation();
       setUserEditedWeights(true);
+      setWeightProfile("custom");
       if (!selectedStages.includes(st)) toggleStage(st);
       setTierOverrides((cur) => ({ ...cur, [st]: TIER_CYCLE[cur[st] || "SUPPORT"] || "SUPPORT" }));
     };
@@ -1755,6 +1756,7 @@ function createZResearchClient(React) {
         return;
       }
       setUserEditedWeights(true);
+      if (profKey === "custom") return;
       const prof = meta?.weight_profiles?.[profKey];
       if (!prof || !prof.weights) return;
       const next = {};
@@ -2075,7 +2077,7 @@ function createZResearchClient(React) {
           h("div", { className: "zr-label-row" },
             h("div", { style: { display: "flex", alignItems: "baseline", gap: "8px", flexWrap: "wrap" } },
               h("label", { className: "zr-label" }, "6. 检索源与 3 档注意力"),
-              h("span", { className: "zr-hint" }, "点击卡片开关 · 点击右侧标签切换 CORE / SUPPORT / SCAN")
+              h("span", { className: "zr-hint" }, "点击卡片开关 · 点击右侧标签切换 CORE / SUPPORT / SCAN · 也可选择“自定义”")
             ),
             h("select", {
               className: "zr-select",
@@ -2084,6 +2086,7 @@ function createZResearchClient(React) {
               onChange: (e) => applyProfilePreset(e.target.value)
             },
               h("option", { value: "auto" }, preflight?.weight_profile_label && weightProfile === "auto" ? `自动：${preflight.weight_profile_label}` : "权重预设：自动推断"),
+              h("option", { value: "custom" }, "自定义"),
               h("option", { value: "algorithm_model" }, "算法与模型研究"),
               h("option", { value: "engineering_system" }, "工程架构与系统"),
               h("option", { value: "standard_industry" }, "标准协议与专利"),

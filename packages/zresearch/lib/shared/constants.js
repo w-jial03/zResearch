@@ -104,6 +104,11 @@ export const WEIGHT_PROFILES = {
     label: "通用均衡配置 (Balanced Default)",
     keywords: [],
     weights: { S1: 2, S2: 2, S3: 2, S4: 2, S5: 2, S6: 1, S7: 1, S8: 1, S9: 1, "S*": 2 }
+  },
+  custom: {
+    label: "自定义注意力配置 (Custom)",
+    keywords: [],
+    weights: { S1: 2, S2: 2, S3: 2, S4: 2, S5: 2, S6: 1, S7: 1, S8: 1, S9: 1, "S*": 2 }
   }
 };
 
