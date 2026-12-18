@@ -1300,6 +1300,7 @@
                     <div class="zr-wave-row"><span class="zr-wave-idx">WAVE 1</span><div class="zr-wave-chips">${w1.map(s=>`<span class="zr-chip">${s} CORE</span>`).join("")}${mode==='M2'?'<span class="zr-chip">∥ D2 本地画像</span>':''}</div></div>
                     <div class="zr-wave-row"><span class="zr-wave-idx">WAVE 2</span><div class="zr-wave-chips">${w2.map(s=>`<span class="zr-chip">${s} SUPP</span>`).join("") || '<span class="zr-hint">-</span>'}</div></div>
                     <div class="zr-wave-row"><span class="zr-wave-idx">WAVE 3</span><div class="zr-wave-chips">${w3.map(s=>`<span class="zr-chip">${s} SCAN</span>`).join("") || '<span class="zr-hint">-</span>'}</div></div>
+                    ${depth === "deep" ? '<div class="zr-wave-row"><span class="zr-wave-idx">WAVE 4</span><div class="zr-wave-chips"><span class="zr-chip">R1 批判追查</span></div></div>' : ''}
                   </div>
                 </div>
                 <div class="zr-card">

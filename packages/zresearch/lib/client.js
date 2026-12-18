@@ -2177,10 +2177,11 @@ function createZResearchClient(React) {
                   : h("span", { className: "zr-hint" }, "无 SCAN 轨道")
               )
             ),
-            depth === "deep" && crossDomain ? h("div", { className: "zr-wave-row" },
+            depth === "deep" ? h("div", { className: "zr-wave-row" },
               h("span", { className: "zr-wave-idx" }, "WAVE 4"),
               h("div", { className: "zr-wave-chips" },
-                h("span", { className: "zr-chip" }, "XD 同构启发")
+                h("span", { className: "zr-chip" }, "R1 批判追查"),
+                crossDomain ? h("span", { className: "zr-chip" }, "XD 同构启发") : null
               )
             ) : null
           )
