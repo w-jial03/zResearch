@@ -7,10 +7,22 @@ All notable changes to this project are documented in this file.
 ### Fixed
 
 - Show Wave 4 in the pre-flight preview for every DEEP run, including R1 critic follow-up without cross-domain transfer.
+- Prevent runs created in the same second from overwriting each other in both the plugin and the standalone Skill.
+- Invalidate the run-detail manifest cache when snapshot contents change.
+- Scope active progress polling to the current workspace and slow idle polling.
+- Skip content-level privacy fingerprinting during read-only pre-flight scans.
+- Parse trace files incrementally instead of re-parsing the entire history on every poll.
+- Keep the global running indicator accurate while session progress polling stays workspace-scoped.
+- Default the workbench directory field to empty on every open (M1); users enter a project path manually, with no automatic workspace detection.
+- Only show "reuse current session" when the workbench was opened from a session; sidebar opens start with a new paired session.
 
 ### Added
 
 - Add a `自定义` attention preset option so per-stage CORE/SUPPORT/SCAN selections can be used as a manual profile.
+
+### Changed
+
+- Stabilized the attention preset dropdown width and removed English suffixes from its labels.
 
 ## [1.4.0] - 2026-12-18
 

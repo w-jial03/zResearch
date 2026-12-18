@@ -49,5 +49,12 @@ jobs:
           python3 scripts/zr_engine.py preflight --workspace "$tmp" --topic "evidence grounded research" > /tmp/zr-preflight.txt
           head -n 5 /tmp/zr-preflight.txt
           rm -rf "$tmp"
+      - name: Run Skill init collision smoke test
+        run: |
+          tmp="$(mktemp -d)"
+          python3 scripts/zr_engine.py init --workspace "$tmp" --topic "collision smoke" --run-id ZR-CI --depth quick --stages S2 > /dev/null
+          python3 scripts/zr_engine.py init --workspace "$tmp" --topic "collision smoke" --run-id ZR-CI --depth quick --stages S2 > /dev/null
+          test "$(find "$tmp/.zresearch" -maxdepth 1 -type d -name 'run_ZR-CI*' | wc -l)" -eq 2
+          rm -rf "$tmp"
       - name: Ensure shared source directory is in sync
         run: cmp references/source_directory.json ../../packages/zresearch/data/source_directory.json

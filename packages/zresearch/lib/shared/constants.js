@@ -66,7 +66,7 @@ export const DEPTH_MIN_TABLES = {
 
 export const WEIGHT_PROFILES = {
   algorithm_model: {
-    label: "算法与模型研究 (Algorithm / Model)",
+    label: "算法与模型研究",
     keywords: [
       "模型", "算法", "神经网络", "大模型", "llm", "transformer", "agent",
       "rl", "reinforcement", "diffusion", "vlm", "training", "inference",
@@ -75,7 +75,7 @@ export const WEIGHT_PROFILES = {
     weights: { S1: 2, S2: 3, S3: 3, S4: 1, S5: 1, S6: 3, S7: 1, S8: 1, S9: 2, "S*": 2 }
   },
   engineering_system: {
-    label: "工程架构与系统落地 (Engineering / System)",
+    label: "工程架构与系统落地",
     keywords: [
       "系统", "工程", "框架", "部署", "架构", "数据库", "编译器", "引擎",
       "平台", "工具链", "运维", "开源", "kubernetes", "runtime", "sdk",
@@ -84,7 +84,7 @@ export const WEIGHT_PROFILES = {
     weights: { S1: 2, S2: 1, S3: 3, S4: 2, S5: 1, S6: 2, S7: 3, S8: 1, S9: 3, "S*": 2 }
   },
   standard_industry: {
-    label: "标准协议、产业与合规驱动 (Standards / Industry / IP)",
+    label: "标准协议、产业与合规驱动",
     keywords: [
       "标准", "协议", "专利", "频谱", "合规", "法规", "监管", "白皮书",
       "通信", "芯片", "硬件", "3gpp", "ieee", "itu", "ietf", "rfc",
@@ -93,7 +93,7 @@ export const WEIGHT_PROFILES = {
     weights: { S1: 3, S2: 2, S3: 1, S4: 3, S5: 3, S6: 1, S7: 2, S8: 2, S9: 1, "S*": 2 }
   },
   product_market: {
-    label: "产品竞品与商业化调研 (Product / Market)",
+    label: "产品竞品与商业化调研",
     keywords: [
       "产品", "竞品", "商业", "市场", "定价", "方案选型", "客户", "生态",
       "saas", "pricing", "competitor", "datasheet", "market", "go-to-market"
@@ -101,12 +101,12 @@ export const WEIGHT_PROFILES = {
     weights: { S1: 3, S2: 1, S3: 2, S4: 1, S5: 2, S6: 2, S7: 3, S8: 2, S9: 2, "S*": 2 }
   },
   balanced: {
-    label: "通用均衡配置 (Balanced Default)",
+    label: "通用均衡配置",
     keywords: [],
     weights: { S1: 2, S2: 2, S3: 2, S4: 2, S5: 2, S6: 1, S7: 1, S8: 1, S9: 1, "S*": 2 }
   },
   custom: {
-    label: "自定义注意力配置 (Custom)",
+    label: "自定义配置",
     keywords: [],
     weights: { S1: 2, S2: 2, S3: 2, S4: 2, S5: 2, S6: 1, S7: 1, S8: 1, S9: 1, "S*": 2 }
   }

@@ -104,8 +104,7 @@ export function registerZResearchRoutes(ctx) {
               Object.entries(WEIGHT_PROFILES).map(([k, v]) => [k, { label: v.label, weights: v.weights }])
             ),
             quota_matrix: QUOTA_MATRIX,
-            deep_read_matrix: DEEP_READ_MATRIX,
-            default_workspace: process.cwd()
+            deep_read_matrix: DEEP_READ_MATRIX
           });
         }
 

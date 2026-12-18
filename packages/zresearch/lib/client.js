@@ -1120,6 +1120,14 @@ const DEEP_MATRIX = {
 
 const TIER_CYCLE = { CORE: "SUPPORT", SUPPORT: "SCAN", SCAN: "CORE" };
 const TIER_WEIGHT = { CORE: 3, SUPPORT: 2, SCAN: 1 };
+const WEIGHT_PROFILE_LABELS = {
+  algorithm_model: "算法与模型研究",
+  engineering_system: "工程架构与系统",
+  standard_industry: "标准协议与专利",
+  product_market: "产品竞品与市场",
+  balanced: "通用均衡配置",
+  custom: "自定义配置"
+};
 
 const DOCK_ACK_KEY = "zresearch_dock_ack_v1";
 const DOCK_DONE_AUTO_HIDE_MS = 12000;
@@ -1172,6 +1180,19 @@ function formatShortTime(ts) {
   } catch {
     return "--:--:--";
   }
+}
+
+function mergeRunsByDir(previous, incoming) {
+  const byDir = new Map();
+  for (const run of previous || []) {
+    if (run?.run_dir) byDir.set(run.run_dir, run);
+  }
+  for (const run of incoming || []) {
+    if (run?.run_dir) byDir.set(run.run_dir, run);
+  }
+  return Array.from(byDir.values()).sort((a, b) =>
+    String(b.created_at || "").localeCompare(String(a.created_at || ""))
+  );
 }
 
 function formatTraceEntry(rec) {
@@ -1243,16 +1264,24 @@ function createZResearchClient(React) {
   const uiState = {
     open: false,
     tab: "preflight",
-    workspace: "",
     activeRunDir: "",
-    activeSessionId: "",
+    openSource: "",
+    openSessionId: "",
     runsCount: 0,
     hasRunning: false,
     hostBridge: null
   };
   const setUi = (patch) => {
-    Object.assign(uiState, patch);
-    listeners.forEach((fn) => fn({ ...uiState }));
+    let changed = false;
+    for (const [key, value] of Object.entries(patch || {})) {
+      if (uiState[key] !== value) {
+        uiState[key] = value;
+        changed = true;
+      }
+    }
+    if (changed) {
+      listeners.forEach((fn) => fn({ ...uiState }));
+    }
   };
   const setHostBridge = (bridge) => {
     uiState.hostBridge = bridge;
@@ -1301,26 +1330,12 @@ function createZResearchClient(React) {
     );
   }
 
-  // Extract active workspace directory defensively from DSH hooks + hostBridge
+  // Workspace of the current session, used only for scoping in-session polling.
   function resolveActiveWorkspace(props) {
     try {
       if (props.sessionId && uiState.hostBridge?.resolveWorkspaceForSession) {
         const bySess = uiState.hostBridge.resolveWorkspaceForSession(props.sessionId);
         if (bySess) return bySess;
-      }
-    } catch {}
-    try {
-      if (typeof props.useWorkspaces === "function") {
-        const wsSnap = props.useWorkspaces((s) => s);
-        if (wsSnap) {
-          if (wsSnap.current?.path) return wsSnap.current.path;
-          if (wsSnap.active?.path) return wsSnap.active.path;
-          if (Array.isArray(wsSnap.items) && wsSnap.items[0]?.path) return wsSnap.items[0].path;
-          if (wsSnap.byId && typeof wsSnap.byId === "object") {
-            const first = Object.values(wsSnap.byId).find((w) => w && typeof w.path === "string");
-            if (first?.path) return first.path;
-          }
-        }
       }
     } catch {}
     return "";
@@ -1329,30 +1344,19 @@ function createZResearchClient(React) {
   // 1. Header / Sidebar Trigger Button
   function HeaderTrigger(props) {
     const ui = useUiState();
-    const detectedWs = resolveActiveWorkspace(props);
     const sid = props.sessionId || "";
-
-    useEffect(() => {
-      if (detectedWs && detectedWs !== uiState.workspace) {
-        setUi({ workspace: detectedWs });
-      }
-    }, [detectedWs]);
-
-    useEffect(() => {
-      if (sid && sid !== uiState.activeSessionId) {
-        setUi({ activeSessionId: sid });
-      }
-    }, [sid]);
 
     return h("button", {
       type: "button",
       className: "zr-trigger" + (ui.open ? " zr-trigger-active" : ""),
       title: "打开 zResearch 自动研究与项目演进工作台 (ZR-WF-001)",
-      onClick: () => setUi({
-        open: !ui.open,
-        ...(detectedWs ? { workspace: detectedWs } : {}),
-        ...(sid ? { activeSessionId: sid } : {})
-      })
+      onClick: () => {
+        setUi({
+          open: !ui.open,
+          openSource: sid ? "session" : "global",
+          openSessionId: sid || ""
+        });
+      }
     },
       h(CompassIcon, { size: 14 }),
       h("span", null, "zResearch"),
@@ -1378,16 +1382,13 @@ function createZResearchClient(React) {
     }, []);
 
     useEffect(() => {
-      if (sessionId && sessionId !== uiState.activeSessionId) {
-        setUi({ activeSessionId: sessionId });
-      }
-    }, [sessionId]);
-
-    useEffect(() => {
       let alive = true;
-      const poll = async () => {
+      let timer = null;
+      let inFlight = false;
+      let nextDelay = 15000;
+      const refreshGlobalStats = async () => {
         if (typeof document !== "undefined" && document.hidden) return;
-        const ws = detectedWs || uiState.workspace || "";
+        const ws = detectedWs || "";
         try {
           const extraWs = uiState.hostBridge?.listAllWorkspacePaths?.() || [];
           const qs = new URLSearchParams();
@@ -1400,11 +1401,26 @@ function createZResearchClient(React) {
             runsCount: list.length,
             hasRunning: list.some((r) => r.status === "RUNNING" && r.has_activity)
           });
+        } catch {}
+      };
+      const poll = async () => {
+        nextDelay = 15000;
+        if (typeof document !== "undefined" && document.hidden) return;
+        const ws = detectedWs || "";
+        try {
+          const extraWs = uiState.hostBridge?.listAllWorkspacePaths?.() || [];
+          const qs = new URLSearchParams();
+          if (ws) qs.set("workspace", ws);
+          if (ws) qs.set("scope", "current");
+          else if (extraWs.length > 0) qs.set("workspaces", extraWs.join("||"));
+          const d = await apiJson("/runs?" + qs.toString());
+          if (!alive) return;
+          const list = d.runs || [];
 
           const acked = readDockAckedSet();
           // Priority 1: run explicitly paired with THIS conversation session
           let matched = sessionId ? list.find((r) => r.session_id === sessionId) : null;
-          // Priority 2: active in-progress run across workspaces
+          // Priority 2: active in-progress run in the current scope
           if (!matched) {
             matched = list.find((r) => r.status === "RUNNING" && r.has_activity) || null;
           }
@@ -1420,6 +1436,7 @@ function createZResearchClient(React) {
               return;
             }
             seenRunningRef.current.add(matched.run_id);
+            nextDelay = 4000;
           } else if (matched.status === "PASS") {
             if (acked.has(matched.run_id)) {
               setDetail(null);
@@ -1444,17 +1461,41 @@ function createZResearchClient(React) {
           setDetail(rd.detail || null);
         } catch {}
       };
-      poll();
-      const iv = setInterval(poll, 4000);
+      const runCycle = async () => {
+        if (inFlight) return;
+        inFlight = true;
+        try {
+          await poll();
+        } finally {
+          inFlight = false;
+          if (alive) {
+            timer = setTimeout(runCycle, nextDelay);
+          }
+        }
+      };
+      runCycle();
+      refreshGlobalStats();
+      const globalIv = setInterval(refreshGlobalStats, 15000);
       const onVis = () => {
-        if (typeof document !== "undefined" && !document.hidden) poll();
+        if (typeof document !== "undefined" && !document.hidden) {
+          if (timer) {
+            clearTimeout(timer);
+            timer = null;
+          }
+          runCycle();
+          refreshGlobalStats();
+        }
       };
       if (typeof document !== "undefined") {
         document.addEventListener("visibilitychange", onVis);
       }
       return () => {
         alive = false;
-        clearInterval(iv);
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        clearInterval(globalIv);
         if (typeof document !== "undefined") {
           document.removeEventListener("visibilitychange", onVis);
         }
@@ -1480,6 +1521,15 @@ function createZResearchClient(React) {
     const isIdle = !detail.has_activity && detail.evidence_count === 0;
     const waveLabel = isDone ? "DONE · PASS" : (isIdle ? "待启动" : (detail.current_wave || "RUNNING"));
     const latestFmt = detail.latest_trace ? formatTraceEntry(detail.latest_trace) : null;
+    const openWithContext = (tab) => {
+      setUi({
+        open: true,
+        tab,
+        activeRunDir: st.run_dir,
+        openSource: sessionId ? "session" : "global",
+        openSessionId: sessionId || ""
+      });
+    };
 
     return h("div", { className: "zr-dock", role: "status", "aria-label": "zResearch 实时进度" },
       h("div", { className: "zr-dock-left" },
@@ -1507,7 +1557,7 @@ function createZResearchClient(React) {
           className: "zr-dock-btn",
           onClick: () => {
             if (isDone) dismissPermanently(st.run_id);
-            setUi({ open: true, tab: "progress", activeRunDir: st.run_dir, workspace: st.workspace_dir || detectedWs });
+            openWithContext("progress");
           }
         }, "进度详情"),
         detail.has_html ? h("button", {
@@ -1515,7 +1565,7 @@ function createZResearchClient(React) {
           className: "zr-dock-btn" + (isDone ? " is-primary" : ""),
           onClick: () => {
             if (isDone) dismissPermanently(st.run_id);
-            setUi({ open: true, tab: "report", activeRunDir: st.run_dir, workspace: st.workspace_dir || detectedWs });
+            openWithContext("report");
           }
         }, "规格书") : null,
         h("button", {
@@ -1533,7 +1583,7 @@ function createZResearchClient(React) {
     const ui = useUiState();
     const [meta, setMeta] = useState(null);
     const [topic, setTopic] = useState("");
-    const [workspace, setWorkspace] = useState(ui.workspace || "");
+    const [workspace, setWorkspace] = useState("");
     const [objective, setObjective] = useState("");
     const [depth, setDepth] = useState("standard");
     const [crossDomain, setCrossDomain] = useState(false);
@@ -1558,48 +1608,71 @@ function createZResearchClient(React) {
     const [manifestText, setManifestText] = useState("");
     const [reportRev, setReportRev] = useState(0);
     const iframeRef = useRef(null);
-    const userTouchedWorkspaceRef = useRef(false);
+    const runsRef = useRef([]);
+    const tierOverridesRef = useRef(tierOverrides);
+    const activeRunWorkspaceRef = useRef("");
+    const wasOpenRef = useRef(false);
+
+    useEffect(() => {
+      tierOverridesRef.current = tierOverrides;
+    }, [tierOverrides]);
+
+    useEffect(() => {
+      runsRef.current = runs;
+    }, [runs]);
+
+    useEffect(() => {
+      const activeWorkspace = runDetail?.state?.workspace_dir;
+      if (activeWorkspace) activeRunWorkspaceRef.current = activeWorkspace;
+    }, [runDetail?.state?.workspace_dir]);
 
     const flash = useCallback((msg) => {
       setToast(msg);
       setTimeout(() => setToast((cur) => (cur === msg ? "" : cur)), 3600);
     }, []);
 
-    // Sync workspace from session trigger (only before user manually edits/clears it)
+    // Start every open with an empty directory. Empty means M1; the user supplies a path when needed.
     useEffect(() => {
-      if (!userTouchedWorkspaceRef.current && ui.workspace && !workspace) setWorkspace(ui.workspace);
-    }, [ui.workspace]);
+      if (!ui.open) {
+        wasOpenRef.current = false;
+        return;
+      }
+      if (wasOpenRef.current) return;
+      wasOpenRef.current = true;
+      setWorkspace("");
+      setLaunchMode("new_session");
+    }, [ui.open]);
 
     // Load host metadata once opened
     useEffect(() => {
       if (!ui.open) return;
       apiJson("/meta").then((d) => {
         setMeta(d);
-        if (!userTouchedWorkspaceRef.current && !workspace && d.default_workspace) {
-          setWorkspace(d.default_workspace);
-        }
       }).catch(() => {});
     }, [ui.open]);
 
-    const refreshRuns = useCallback(async (wsOverride) => {
-      const ws = wsOverride || workspace || meta?.default_workspace || "";
+    const refreshRuns = useCallback(async (wsOverride, opts = {}) => {
+      const ws = wsOverride || workspace || "";
       try {
         const extraWs = uiState.hostBridge?.listAllWorkspacePaths?.() || [];
         const qs = new URLSearchParams();
         if (ws) qs.set("workspace", ws);
-        if (extraWs.length > 0) qs.set("workspaces", extraWs.join("||"));
+        if (opts.scope === "current") qs.set("scope", "current");
+        else if (extraWs.length > 0) qs.set("workspaces", extraWs.join("||"));
         const d = await apiJson("/runs?" + qs.toString());
         const list = d.runs || [];
-        setRuns(list);
+        const next = opts.merge ? mergeRunsByDir(runsRef.current, list) : list;
+        runsRef.current = next;
+        setRuns(next);
         setUi({
-          runsCount: list.length,
-          hasRunning: list.some((r) => r.status === "RUNNING" && r.has_activity)
+          runsCount: next.length,
+          hasRunning: next.some((r) => r.status === "RUNNING" && r.has_activity)
         });
-        if (!uiState.activeRunDir && list.length > 0) {
-          setUi({ activeRunDir: list[0].run_dir });
+        if (!uiState.activeRunDir && next.length > 0) {
+          setUi({ activeRunDir: next[0].run_dir });
         }
       } catch {}
-    }, [workspace, meta]);
+    }, [workspace]);
 
     const refreshRunDetail = useCallback(async (rDir) => {
       const target = rDir || ui.activeRunDir;
@@ -1612,18 +1685,16 @@ function createZResearchClient(React) {
 
     const runPreflightCheck = useCallback(async () => {
       const rawWs = workspace.trim();
-      const storageWs = (rawWs || ui.workspace || meta?.default_workspace || "").trim();
-      if (!rawWs && !storageWs) return;
       try {
         const shouldSendWeights = userEditedWeights || weightProfile !== "auto";
         const wStr = shouldSendWeights
-          ? selectedStages.map((s) => `${s}:${tierOverrides[s] || "SUPPORT"}`).join(",")
+          ? selectedStages.map((s) => `${s}:${tierOverridesRef.current[s] || "SUPPORT"}`).join(",")
           : "";
         const d = await apiJson("/preflight", {
           method: "POST",
           body: JSON.stringify({
             workspace: rawWs,
-            storage_workspace: storageWs,
+            storage_workspace: rawWs,
             topic: topic || "研究主题预览",
             objective,
             depth,
@@ -1651,7 +1722,7 @@ function createZResearchClient(React) {
           });
         }
       } catch {}
-    }, [workspace, ui.workspace, meta, topic, objective, depth, crossDomain, maxWorkers, timeWindow, weightProfile, userEditedWeights, selectedStages, tierOverrides]);
+    }, [workspace, topic, objective, depth, crossDomain, maxWorkers, timeWindow, weightProfile, userEditedWeights, selectedStages]);
 
     useEffect(() => {
       if (!ui.open) return;
@@ -1660,7 +1731,7 @@ function createZResearchClient(React) {
 
     useEffect(() => {
       if (!ui.open || ui.tab !== "preflight") return;
-      const t = setTimeout(() => { runPreflightCheck(); }, 220);
+      const t = setTimeout(() => { runPreflightCheck(); }, 400);
       return () => clearTimeout(t);
     }, [ui.open, ui.tab, runPreflightCheck]);
 
@@ -1671,10 +1742,18 @@ function createZResearchClient(React) {
       const pollMs = activeRunIsTerminal ? 15000 : 3500;
       const tick = () => {
         if (typeof document !== "undefined" && document.hidden) return;
-        refreshRuns();
         refreshRunDetail();
+        const activeWs = activeRunWorkspaceRef.current || workspace || "";
+        refreshRuns(activeWs || undefined, {
+          scope: activeWs ? "current" : "all",
+          merge: true
+        });
       };
       const iv = setInterval(tick, pollMs);
+      const historyIv = setInterval(() => {
+        if (typeof document !== "undefined" && document.hidden) return;
+        refreshRuns();
+      }, 30000);
       const onVis = () => {
         if (typeof document !== "undefined" && !document.hidden) tick();
       };
@@ -1683,11 +1762,12 @@ function createZResearchClient(React) {
       }
       return () => {
         clearInterval(iv);
+        clearInterval(historyIv);
         if (typeof document !== "undefined") {
           document.removeEventListener("visibilitychange", onVis);
         }
       };
-    }, [ui.open, ui.tab, ui.activeRunDir, activeRunIsTerminal, refreshRuns, refreshRunDetail]);
+    }, [ui.open, ui.tab, ui.activeRunDir, activeRunIsTerminal, refreshRuns, refreshRunDetail, workspace]);
 
     // Escape closes overlay
     useEffect(() => {
@@ -1728,6 +1808,16 @@ function createZResearchClient(React) {
       }
       return w;
     }, [selectedStages, tierOverrides]);
+
+    const canReuseCurrentSession = useMemo(() => {
+      return ui.openSource === "session" && Boolean(ui.openSessionId);
+    }, [ui.openSource, ui.openSessionId]);
+
+    useEffect(() => {
+      if (launchMode === "current_session" && !canReuseCurrentSession) {
+        setLaunchMode("new_session");
+      }
+    }, [launchMode, canReuseCurrentSession]);
 
     const toggleStage = (st) => {
       setSelectedStages((prev) => {
@@ -1781,7 +1871,7 @@ function createZResearchClient(React) {
           topic: st.topic,
           runDir: st.run_dir,
           prompt,
-          reuseSessionId: preferCurrentSession ? (ui.activeSessionId || "") : ""
+          reuseSessionId: preferCurrentSession && canReuseCurrentSession ? (ui.openSessionId || "") : ""
         });
         if (res?.sessionId) {
           try {
@@ -1808,9 +1898,7 @@ function createZResearchClient(React) {
     const handleInitAndLaunch = async (dispatchToChat) => {
       const cleanTopic = topic.trim();
       const rawWs = workspace.trim();
-      const storageWs = (rawWs || ui.workspace || meta?.default_workspace || "").trim();
       if (!cleanTopic) { flash("请先填写研究主题"); return; }
-      if (!storageWs) { flash("未检测到可用的运行存储目录"); return; }
       setBusy(true);
       setLaunchError(null);
       try {
@@ -1822,7 +1910,7 @@ function createZResearchClient(React) {
           method: "POST",
           body: JSON.stringify({
             workspace: rawWs,
-            storage_workspace: storageWs,
+            storage_workspace: rawWs,
             topic: cleanTopic,
             objective: objective.trim(),
             depth,
@@ -1836,11 +1924,11 @@ function createZResearchClient(React) {
         });
         const st = d.state;
         setUi({ activeRunDir: st.run_dir });
-        await refreshRuns(st.workspace_dir || storageWs);
+        await refreshRuns(st.workspace_dir || rawWs);
         await refreshRunDetail(st.run_dir);
 
         if (dispatchToChat) {
-          const ok = await dispatchExistingRunToSession(st, launchMode === "current_session");
+          const ok = await dispatchExistingRunToSession(st, launchMode === "current_session" && canReuseCurrentSession);
           if (!ok) {
             // Stay in workbench so user sees exact error & copy fallback
             setUi({ tab: "progress" });
@@ -1981,7 +2069,7 @@ function createZResearchClient(React) {
               className: "zr-input zr-input-mono",
               value: workspace,
               placeholder: "留空 = 纯调研 (M1)；填项目路径 = 结合本地文件给建议 (M2)",
-              onChange: (e) => { userTouchedWorkspaceRef.current = true; setWorkspace(e.target.value); }
+              onChange: (e) => setWorkspace(e.target.value)
             }),
             h("button", {
               type: "button",
@@ -2077,21 +2165,25 @@ function createZResearchClient(React) {
           h("div", { className: "zr-label-row" },
             h("div", { style: { display: "flex", alignItems: "baseline", gap: "8px", flexWrap: "wrap" } },
               h("label", { className: "zr-label" }, "6. 检索源与 3 档注意力"),
-              h("span", { className: "zr-hint" }, "点击卡片开关 · 点击右侧标签切换 CORE / SUPPORT / SCAN · 也可选择“自定义”")
+              h("span", { className: "zr-hint" }, "点击卡片开关 · 点击右侧标签切换 CORE / SUPPORT / SCAN")
             ),
             h("select", {
               className: "zr-select",
-              style: { width: "auto", padding: "3px 8px", fontSize: "11.5px" },
+              style: { width: "190px", maxWidth: "100%", flexShrink: 0, padding: "3px 8px", fontSize: "11.5px" },
               value: weightProfile,
               onChange: (e) => applyProfilePreset(e.target.value)
             },
-              h("option", { value: "auto" }, preflight?.weight_profile_label && weightProfile === "auto" ? `自动：${preflight.weight_profile_label}` : "权重预设：自动推断"),
-              h("option", { value: "custom" }, "自定义"),
-              h("option", { value: "algorithm_model" }, "算法与模型研究"),
-              h("option", { value: "engineering_system" }, "工程架构与系统"),
-              h("option", { value: "standard_industry" }, "标准协议与专利"),
-              h("option", { value: "product_market" }, "产品竞品与市场"),
-              h("option", { value: "balanced" }, "通用均衡配置")
+              h("option", { value: "auto" },
+                weightProfile === "auto" && preflight?.weight_profile
+                  ? `自动：${WEIGHT_PROFILE_LABELS[preflight.weight_profile] || preflight.weight_profile}`
+                  : "权重预设：自动推断"
+              ),
+              h("option", { value: "custom" }, WEIGHT_PROFILE_LABELS.custom),
+              h("option", { value: "algorithm_model" }, WEIGHT_PROFILE_LABELS.algorithm_model),
+              h("option", { value: "engineering_system" }, WEIGHT_PROFILE_LABELS.engineering_system),
+              h("option", { value: "standard_industry" }, WEIGHT_PROFILE_LABELS.standard_industry),
+              h("option", { value: "product_market" }, WEIGHT_PROFILE_LABELS.product_market),
+              h("option", { value: "balanced" }, WEIGHT_PROFILE_LABELS.balanced)
             )
           ),
           h("div", { className: "zr-stage-grid" },
@@ -2213,11 +2305,12 @@ function createZResearchClient(React) {
               }),
               h("span", null, "新建配套研究会话（推荐）")
             ),
-            ui.activeSessionId ? h("label", null,
+            canReuseCurrentSession ? h("label", null,
               h("input", {
                 type: "radio",
                 name: "arLaunchMode",
                 checked: launchMode === "current_session",
+                disabled: !canReuseCurrentSession,
                 onChange: () => setLaunchMode("current_session")
               }),
               h("span", null, "复用当前会话")
@@ -2230,7 +2323,7 @@ function createZResearchClient(React) {
             onClick: () => handleInitAndLaunch(true)
           }, busy
             ? "正在创建配套会话并启动…"
-            : (launchMode === "current_session" && ui.activeSessionId
+            : (launchMode === "current_session" && canReuseCurrentSession
               ? "确认并在当前会话启动研究"
               : "确认并创建配套会话启动研究")),
           h("button", {

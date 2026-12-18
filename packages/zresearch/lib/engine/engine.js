@@ -106,14 +106,42 @@ export function rememberWorkspace(wsDir) {
 // Lightweight stat-mtime caches to avoid repeated full JSON/JSONL parsing and SHA-256 hashing during UI polling
 const _runSummaryCache = new Map();
 const _manifestCheckCache = new Map();
+const _traceSummaryCache = new Map();
 const MAX_CACHE_ENTRIES = 200;
+const TRACE_RECENT_LIMIT = 100;
+const TRACE_RESEARCH_EVENTS = new Set([
+  "STAGE_GUIDE",
+  "QUERY",
+  "WEB_CAPTURE",
+  "ADD_EVIDENCE",
+  "STAGE_GAP",
+  "LOCAL_FACT",
+  "CROSS_FINDING",
+  "CRITIQUE",
+  "ADD_CROSS_DOMAIN",
+  "AUDIT_CLAIMS",
+  "EXPORT_CONTEXT"
+]);
 
 function statStamp(filePath) {
   try {
     const st = fs.statSync(filePath);
-    return `${st.mtimeMs}:${st.size}`;
+    return `${st.mtimeMs}:${st.ctimeMs}:${st.size}`;
   } catch {
     return "0:0";
+  }
+}
+
+function snapshotFilesStatStamp(runDir) {
+  const snapDir = path.join(runDir, "snapshots");
+  try {
+    return fs.readdirSync(snapDir)
+      .filter((name) => name.endsWith(".txt"))
+      .sort()
+      .map((name) => `${name}:${statStamp(path.join(snapDir, name))}`)
+      .join("|");
+  } catch {
+    return "";
   }
 }
 
@@ -227,7 +255,7 @@ export function buildWaveSchedule(activeStages, stageWeights) {
   return waves;
 }
 
-export function scanWorkspaceReadOnly(workspaceDir, maxFiles = DEFAULT_MAX_LOCAL_FILES) {
+export function scanWorkspaceReadOnly(workspaceDir, maxFiles = DEFAULT_MAX_LOCAL_FILES, options = {}) {
   const absWs = path.resolve(workspaceDir || process.cwd());
   const exists = fs.existsSync(absWs);
   if (!exists) {
@@ -282,7 +310,8 @@ export function scanWorkspaceReadOnly(workspaceDir, maxFiles = DEFAULT_MAX_LOCAL
 
   walk(absWs);
 
-  const privateTokens = extractLocalPrivacyFingerprints(absWs, files);
+  const collectPrivacy = options.collectPrivacy !== false;
+  const privateTokens = collectPrivacy ? extractLocalPrivacyFingerprints(absWs, files) : [];
 
   return {
     workspace_dir: absWs,
@@ -353,7 +382,7 @@ export function preflightWorkspace(opts = {}) {
         warning: null,
         no_local_project: true
       }
-    : scanWorkspaceReadOnly(opts.workspace || process.cwd(), opts.max_files || DEFAULT_MAX_LOCAL_FILES);
+    : scanWorkspaceReadOnly(opts.workspace || process.cwd(), opts.max_files || DEFAULT_MAX_LOCAL_FILES, { collectPrivacy: false });
 
   const { profile, matchedKeywords } = inferWeightProfile(topic, objective, opts.weight_profile || opts.weightProfile || "auto", objectiveIsDefault);
   const overrides = parseWeightOverrides(opts.weights);
@@ -481,8 +510,26 @@ export function initRun(opts = {}) {
     String(now.getUTCMinutes()).padStart(2, "0"),
     String(now.getUTCSeconds()).padStart(2, "0")
   ].join("");
-  const runId = `ZR-${stamp}`;
-  const runDir = path.join(absWs, ".zresearch", `run_${runId}`);
+  const runRoot = path.join(absWs, ".zresearch");
+  ensureDir(runRoot);
+  const baseRunId = `ZR-${stamp}`;
+  let runId = baseRunId;
+  let runDir = "";
+  for (let attempt = 0; attempt < 1000; attempt += 1) {
+    runId = attempt === 0 ? baseRunId : `${baseRunId}-${attempt + 1}`;
+    const candidate = path.join(runRoot, `run_${runId}`);
+    try {
+      fs.mkdirSync(candidate);
+      runDir = candidate;
+      break;
+    } catch (err) {
+      if (err && err.code === "EEXIST") continue;
+      throw err;
+    }
+  }
+  if (!runDir) {
+    throw new Error("Unable to allocate a unique zResearch run directory");
+  }
   const outputsDir = path.join(runDir, "outputs");
   ensureDir(outputsDir);
   ensureDir(path.join(runDir, "snapshots"));
@@ -1004,7 +1051,7 @@ export function inspectLocalWorkspace(runDir, { file = null, start = 1, end = 12
   const state = loadRunState(runDir);
   const wsAbs = path.resolve(state.workspace_dir);
   if (!file) {
-    const scan = scanWorkspaceReadOnly(wsAbs, DEFAULT_MAX_LOCAL_FILES);
+    const scan = scanWorkspaceReadOnly(wsAbs, DEFAULT_MAX_LOCAL_FILES, { collectPrivacy: false });
     return {
       mode: scan.mode,
       workspace_dir: wsAbs,
@@ -2517,38 +2564,113 @@ export function verifyRun(runDir) {
   });
 }
 
-function readRunTraceSummary(runDir, limit = 30) {
-  const raw = readTextSafe(path.join(runDir, "trace.jsonl"), "");
-  const all = [];
-  for (const ln of raw.split(/\r?\n/)) {
-    if (!ln.trim()) continue;
-    try {
-      const rec = JSON.parse(ln);
-      if (rec && rec.event) all.push(rec);
-    } catch {}
-  }
-  const RESEARCH_EVENTS = new Set([
-    "STAGE_GUIDE",
-    "QUERY",
-    "WEB_CAPTURE",
-    "ADD_EVIDENCE",
-    "STAGE_GAP",
-    "LOCAL_FACT",
-    "CROSS_FINDING",
-    "CRITIQUE",
-    "ADD_CROSS_DOMAIN",
-    "AUDIT_CLAIMS",
-    "EXPORT_CONTEXT"
-  ]);
-  const hasActivity = all.some((r) => RESEARCH_EVENTS.has(r.event));
-  const recent = all.slice(-Math.max(1, limit));
+function createTraceSummaryEntry(ino) {
   return {
-    total: all.length,
-    has_activity: hasActivity,
-    latest_trace: all.length > 0 ? all[all.length - 1] : null,
-    recent_trace: recent,
-    all_events: all
+    ino,
+    offset: 0,
+    mtimeMs: 0,
+    total: 0,
+    hasActivity: false,
+    latest: null,
+    recent: [],
+    stageActivity: new Set(),
+    hasWave4Event: false,
+    lastEvent: null
   };
+}
+
+function applyTraceRecord(entry, rec) {
+  if (!rec || !rec.event) return;
+  entry.total += 1;
+  if (TRACE_RESEARCH_EVENTS.has(rec.event)) entry.hasActivity = true;
+  if (rec.event === "STAGE_GUIDE" || rec.event === "QUERY" || rec.event === "ADD_EVIDENCE") {
+    const stage = rec.data?.stage;
+    if (stage) entry.stageActivity.add(String(stage));
+  }
+  if (rec.event === "CRITIQUE" || rec.event === "ADD_CROSS_DOMAIN") entry.hasWave4Event = true;
+  entry.latest = rec;
+  entry.lastEvent = rec.event;
+  entry.recent.push(rec);
+  if (entry.recent.length > TRACE_RECENT_LIMIT) {
+    entry.recent.splice(0, entry.recent.length - TRACE_RECENT_LIMIT);
+  }
+}
+
+function emptyTraceSummary() {
+  return {
+    total: 0,
+    has_activity: false,
+    latest_trace: null,
+    recent_trace: [],
+    stage_activity: new Set(),
+    has_wave4_event: false,
+    last_event: null
+  };
+}
+
+function traceSummaryView(entry, limit) {
+  const n = Math.max(1, Number(limit) || 30);
+  return {
+    total: entry.total,
+    has_activity: entry.hasActivity,
+    latest_trace: entry.latest,
+    recent_trace: entry.recent.slice(-n),
+    stage_activity: entry.stageActivity,
+    has_wave4_event: entry.hasWave4Event,
+    last_event: entry.lastEvent
+  };
+}
+
+function readRunTraceSummary(runDir, limit = 30) {
+  const tracePath = path.join(runDir, "trace.jsonl");
+  let stat;
+  try {
+    stat = fs.statSync(tracePath);
+  } catch {
+    _traceSummaryCache.delete(runDir);
+    return emptyTraceSummary();
+  }
+  let entry = _traceSummaryCache.get(runDir);
+  const reset = !entry
+    || entry.ino !== stat.ino
+    || stat.size < entry.offset
+    || (stat.size === entry.offset && stat.mtimeMs !== entry.mtimeMs);
+  if (reset) {
+    entry = createTraceSummaryEntry(stat.ino);
+    setBoundedCache(_traceSummaryCache, runDir, entry);
+  }
+  if (stat.size > entry.offset) {
+    const length = stat.size - entry.offset;
+    const buf = Buffer.allocUnsafe(length);
+    let fd;
+    try {
+      fd = fs.openSync(tracePath, "r");
+      let read = 0;
+      while (read < length) {
+        const n = fs.readSync(fd, buf, read, length - read, entry.offset + read);
+        if (n <= 0) break;
+        read += n;
+      }
+      const lastNl = read > 0 ? buf.lastIndexOf(10, read - 1) : -1;
+      if (lastNl >= 0) {
+        const text = buf.subarray(0, lastNl + 1).toString("utf8");
+        for (const line of text.split(/\r?\n/)) {
+          if (!line.trim()) continue;
+          try {
+            const rec = JSON.parse(line);
+            if (rec && rec.event) applyTraceRecord(entry, rec);
+          } catch {}
+        }
+        entry.offset += lastNl + 1;
+      }
+    } catch {
+      // Keep the previous summary if the trace is temporarily unreadable.
+    } finally {
+      if (fd !== undefined) fs.closeSync(fd);
+    }
+  }
+  entry.mtimeMs = stat.mtimeMs;
+  return traceSummaryView(entry, limit);
 }
 
 function computeCurrentWave(state, stageProgress, traceSummary, hasMd) {
@@ -2565,8 +2687,8 @@ function computeCurrentWave(state, stageProgress, traceSummary, hasMd) {
   if (!checkTier("SUPPORT")) return "WAVE 2 (SUPPORT)";
   if (!checkTier("SCAN")) return "WAVE 3 (SCAN)";
   if (state.critic_enabled || state.cross_domain) {
-    const hasWave4Ev = traceSummary.all_events.some((e) => e.event === "CRITIQUE" || e.event === "ADD_CROSS_DOMAIN");
-    const hasExportAfter = traceSummary.all_events.length > 0 && traceSummary.all_events[traceSummary.all_events.length - 1].event === "EXPORT_CONTEXT";
+    const hasWave4Ev = traceSummary.has_wave4_event;
+    const hasExportAfter = traceSummary.last_event === "EXPORT_CONTEXT";
     if (!hasExportAfter || hasWave4Ev) {
       return state.cross_domain ? "WAVE 4 (R1 ∥ XDOM)" : "WAVE 4 (R1 CRITIC)";
     }
@@ -2695,7 +2817,8 @@ export function getRunDetail(runDir, opts = {}) {
     statStamp(path.join(state.run_dir, "outputs", "report.html")),
     statStamp(path.join(state.run_dir, "outputs", "README.md")),
     statStamp(path.join(state.run_dir, "snapshots", "index.json")),
-    statStamp(path.join(state.run_dir, "snapshots"))
+    statStamp(path.join(state.run_dir, "snapshots")),
+    snapshotFilesStatStamp(state.run_dir)
   ].join("|");
   let manifestCheck;
   const cachedMf = _manifestCheckCache.get(state.run_dir);
@@ -2712,9 +2835,7 @@ export function getRunDetail(runDir, opts = {}) {
   const stageProgress = state.active_stages.map((st) => {
     const wi = state.stage_weights[st] || { weight: 2, tier: "SUPPORT", share: 0.2, quota: 2, deep_quota: 0 };
     const stEv = evidence.filter((e) => e.stage === st);
-    const stageTraceActive = traceSummary.all_events.some(
-      (e) => (e.event === "STAGE_GUIDE" || e.event === "QUERY" || e.event === "ADD_EVIDENCE") && e.data?.stage === st
-    );
+    const stageTraceActive = traceSummary.stage_activity.has(st);
     return {
       stage: st,
       short: STAGE_REGISTRY[st]?.short || st,

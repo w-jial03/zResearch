@@ -999,7 +999,26 @@ def cmd_init(args):
 
     manifest = scan_workspace(ws_abs, brief_abs, max_files=args.max_files, create_if_missing=True)
     run_id = re.sub(r"[^A-Za-z0-9_\-]", "_", str(parsed["meta"]["id"]))
-    run_dir = os.path.abspath(args.out) if args.out else os.path.join(ws_abs, ".zresearch", "run_" + run_id)
+    if args.out:
+        run_dir = os.path.abspath(args.out)
+    else:
+        run_root = os.path.join(ws_abs, ".zresearch")
+        os.makedirs(run_root, exist_ok=True)
+        base_run_id = run_id
+        run_dir = ""
+        for attempt in range(1000):
+            candidate_id = base_run_id if attempt == 0 else "{}-{}".format(base_run_id, attempt + 1)
+            candidate_dir = os.path.join(run_root, "run_" + candidate_id)
+            try:
+                os.makedirs(candidate_dir)
+            except FileExistsError:
+                continue
+            run_id = candidate_id
+            run_dir = os.path.abspath(candidate_dir)
+            break
+        if not run_dir:
+            print("[ERROR] Unable to allocate a unique zResearch run directory", file=sys.stderr)
+            sys.exit(1)
     outputs_dir = os.path.join(run_dir, "outputs")
     if not os.path.exists(outputs_dir):
         os.makedirs(outputs_dir)

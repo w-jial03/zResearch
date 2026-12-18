@@ -99,6 +99,12 @@ const pfCustomProfile = preflightWorkspace({
 assert.equal(pfCustomProfile.weight_profile, "custom");
 assert.equal(pfCustomProfile.stage_weights.S2.tier, "CORE");
 assert.equal(pfCustomProfile.stage_weights.S3.tier, "SCAN");
+const collisionWs = path.join(tmpRoot, "ws_collision");
+fs.mkdirSync(collisionWs, { recursive: true });
+const collisionA = initRun({ workspace: collisionWs, topic: "collision A", depth: "quick", stages: "S2", max_workers: 1 });
+const collisionB = initRun({ workspace: collisionWs, topic: "collision B", depth: "quick", stages: "S2", max_workers: 1 });
+assert.notEqual(collisionA.run_dir, collisionB.run_dir, "Runs created in the same second must not share a run directory");
+assert.equal(listWorkspaceRuns(collisionWs).length, 2, "Both rapid runs must remain discoverable");
 // Explicit empty workspace string must ALWAYS run M1 even if storage_workspace has files!
 const wsNonEmptyStorage = path.join(tmpRoot, "ws_storage_desktop");
 fs.mkdirSync(wsNonEmptyStorage, { recursive: true });
@@ -392,6 +398,7 @@ assert.ok(htmlOut.includes("SHA256:"));
 const mOk = verifyRunManifest(st.run_dir);
 assert.equal(mOk.ok, true, `Manifest should verify clean: ${JSON.stringify(mOk)}`);
 assert.equal(mOk.snapshot_count, 2);
+assert.equal(getRunDetail(st.run_dir).manifest.ok, true, "Initial run detail manifest check should be VERIFIED");
 
 // Tamper 1 byte in snapshot -> verifyRunManifest MUST detect tamper!
 const snapFile = path.join(st.run_dir, "snapshots", `${snap.sha256}.txt`);
@@ -399,8 +406,19 @@ const origSnap = fs.readFileSync(snapFile, "utf8");
 fs.writeFileSync(snapFile, origSnap + " TAMPERED", "utf8");
 const mTampered = verifyRunManifest(st.run_dir);
 assert.equal(mTampered.ok, false, "Tampered snapshot must fail manifest verification!");
+assert.equal(getRunDetail(st.run_dir).manifest.ok, false, "run detail must not serve a stale VERIFIED manifest after snapshot tampering");
 fs.writeFileSync(snapFile, origSnap, "utf8");
 assert.equal(verifyRunManifest(st.run_dir).ok, true);
+assert.equal(getRunDetail(st.run_dir).manifest.ok, true, "run detail should return to VERIFIED after restoring the snapshot");
+
+// Incremental trace cache must pick up newly appended events.
+const traceBefore = getRunDetail(st.run_dir).trace_total;
+fs.appendFileSync(
+  path.join(st.run_dir, "trace.jsonl"),
+  JSON.stringify({ ts: new Date().toISOString(), event: "QUERY", data: { stage: "S2", query: "incremental trace" } }) + "\n",
+  "utf8"
+);
+assert.equal(getRunDetail(st.run_dir).trace_total, traceBefore + 1, "Trace summary cache must ingest appended events");
 console.log("[4] Full M2 E2E + D_UTIL gate + SHA-256 snapshot/manifest tamper test PASS");
 
 // 5. Mock Cordis Host mount + Live HTTP Server test on routes
@@ -468,6 +486,7 @@ try {
   const metaRes = await fetch(`${baseUrl}/meta`).then((r) => r.json());
   assert.equal(metaRes.ok, true);
   assert.equal(metaRes.stage_order.length, 10);
+  assert.equal(metaRes.default_workspace, undefined, "meta must not expose the host cwd as the default workspace");
 
   const bindRes = await fetch(`${baseUrl}/bind-session`, {
     method: "POST",
