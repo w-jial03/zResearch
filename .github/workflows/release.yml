@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag (for example v1.4.1)"
+        required: true
+        default: "v1.4.1"
 
 permissions:
   contents: write
@@ -11,9 +17,12 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6.0.3
         with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
           fetch-depth: 0
 
       - uses: actions/setup-node@v4
@@ -28,8 +37,8 @@ jobs:
         run: |
           set -euo pipefail
           VERSION=$(node -p "require('./packages/zresearch/package.json').version")
-          if [ "v${VERSION}" != "${GITHUB_REF_NAME}" ]; then
-            echo "Tag ${GITHUB_REF_NAME} does not match package version ${VERSION}" >&2
+          if [ "v${VERSION}" != "${RELEASE_TAG}" ]; then
+            echo "Tag ${RELEASE_TAG} does not match package version ${VERSION}" >&2
             exit 1
           fi
           echo "ZRESEARCH_VERSION=${VERSION}" >> "$GITHUB_ENV"
@@ -42,11 +51,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" \
+          gh release create "${RELEASE_TAG}" \
             "dist/zresearch-${ZRESEARCH_VERSION}.tgz" \
             "dist/zresearch-workflow-${ZRESEARCH_VERSION}.zip" \
             dist/SHA256SUMS \
             --repo "${GITHUB_REPOSITORY}" \
-            --title "zResearch ${GITHUB_REF_NAME}" \
+            --title "zResearch ${RELEASE_TAG}" \
             --generate-notes \
             --verify-tag
