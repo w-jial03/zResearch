@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file.
 ### Changed
 
 - Center and regroup the README hero, badges, and language links, and add an English banner variant.
+- Add a 180×180 PNG app icon for the plugin marketplace.
 
 ## [1.4.1] - 2026-12-18
 
