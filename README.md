@@ -14,7 +14,7 @@
     <img alt="CI" src="https://img.shields.io/github/actions/workflow/status/w-jial03/zResearch/ci.yml?branch=main&amp;style=flat-square">
   </a>
   <a href="LICENSE">
-    <img alt="License" src="https://img.shields.io/github/license/w-jial03/zResearch?style=flat-square">
+    <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square">
   </a>
 </p>
 
