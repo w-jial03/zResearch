@@ -4,15 +4,6 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
-### Added
-
-- Add an article-style GitHub Pages landing page with system-design plates and an algorithm ledger.
-- Add a README banner, M1/M2 comparison, direct download link, design links, and contribution entry points.
-
-### Changed
-
-- Add repository, homepage, and bug tracker metadata to both package manifests.
-
 ## [1.4.1] - 2026-12-18
 
 ### Fixed
@@ -30,10 +21,15 @@ All notable changes to this project are documented in this file.
 ### Added
 
 - Add a `自定义` attention preset option so per-stage CORE/SUPPORT/SCAN selections can be used as a manual profile.
+- Add an article-style GitHub Pages landing page with system-design plates and an algorithm ledger.
+- Add a README banner, M1/M2 comparison, direct download link, design links, and contribution entry points.
+- Add English README and English product page with Chinese/English language switching.
 
 ### Changed
 
 - Stabilized the attention preset dropdown width and removed English suffixes from its labels.
+- Add repository, homepage, and bug tracker metadata to both package manifests.
+- Use SHA-256-compatible Actions checkout and add manual release dispatch support.
 
 ## [1.4.0] - 2026-12-18
 

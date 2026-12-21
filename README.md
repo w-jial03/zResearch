@@ -1,5 +1,7 @@
 # zResearch
 
+<p><a href="README.en.md">English</a> | 简体中文</p>
+
 <a href="https://w-jial03.github.io/zResearch/">
   <img src="docs/assets/readme-banner.svg" alt="zResearch — 可验证的研究，不靠语气，靠证据" width="100%">
 </a>
@@ -167,6 +169,6 @@ rm -rf "$tmp"
 
 Apache License 2.0。详见 [`LICENSE`](LICENSE)。贡献者请同时阅读 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 
-## English summary
+## English version
 
-zResearch packages the ZR-WF-001 research workflow in two forms: a native DeepSeek Harness plugin with 15 `zr_*` tools and a web workbench, and a zero-dependency Agent Skill driven by Python 3.6+. It combines provenance-verified SHA-256 snapshots, strict quote and metric grounding, AUTH/RCS gates, DEEP critic follow-up, optional cross-domain transfer, claim auditing, and an M2 privacy wall. The project is an unofficial community effort and is not affiliated with or endorsed by DeepSeek.
+See [README.en.md](README.en.md).
