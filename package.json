@@ -4,6 +4,14 @@
   "private": true,
   "description": "Monorepo for the zResearch ZR-WF-001 plugin and portable Agent Skill.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/w-jial03/zResearch.git"
+  },
+  "homepage": "https://w-jial03.github.io/zResearch/",
+  "bugs": {
+    "url": "https://github.com/w-jial03/zResearch/issues"
+  },
   "type": "module",
   "scripts": {
     "build": "npm run build:plugin && npm run build:preview",

@@ -9,6 +9,10 @@ All notable changes to this project are documented in this file.
 - Add an article-style GitHub Pages landing page with system-design plates and an algorithm ledger.
 - Add a README banner, M1/M2 comparison, direct download link, design links, and contribution entry points.
 
+### Changed
+
+- Add repository, homepage, and bug tracker metadata to both package manifests.
+
 ## [1.4.1] - 2026-12-18
 
 ### Fixed
