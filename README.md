@@ -19,7 +19,6 @@
 <p>
   <a href="https://w-jial03.github.io/zResearch/">在线产品页</a>
   · <a href="https://github.com/w-jial03/zResearch/releases">Releases</a>
-  · <a href="CHANGELOG.md">更新日志</a>
   · <a href="README.en.md">English</a>
 </p>
 
