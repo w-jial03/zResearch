@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 236" role="img" aria-label="zResearch — verifiable research, grounded in evidence. ZR-WF-001 workflow">
+  <style>
+    text { fill: #171512; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Consolas, "Liberation Mono", monospace; letter-spacing: .13em; }
+    .serif { font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, Georgia, serif; }
+    .wordmark { font-family: Georgia, "Times New Roman", "Noto Serif CJK SC", serif; font-size: 122px; font-weight: 700; letter-spacing: -6px; }
+    .tagline { font-size: 27px; }
+    .small { font-size: 10px; letter-spacing: .13em; fill: #635c50; }
+    .red { fill: #98291f; }
+    .rule { stroke: #171512; stroke-width: 1; fill: none; }
+  </style>
+
+  <rect width="1200" height="236" fill="#f5f0e6" />
+  <line x1="48" y1="34" x2="1152" y2="34" class="rule" />
+
+  <text x="50" y="26" class="mono small">ZR-WF-001</text>
+  <text x="600" y="26" text-anchor="middle" class="mono small">A JOURNAL OF VERIFIABLE RESEARCH</text>
+  <text x="1150" y="26" text-anchor="end" class="mono small">DEEPSEEK HARNESS PLUGIN</text>
+
+  <text x="47" y="155" class="wordmark">zResearch</text>
+
+  <text x="51" y="205" class="serif tagline">Verifiable research, <tspan class="red">grounded in evidence.</tspan></text>
+
+  <g transform="translate(1100 48) rotate(-4)">
+    <rect width="58" height="58" fill="none" stroke="#98291f" stroke-width="2" />
+    <text x="29" y="39" text-anchor="middle" class="serif" font-size="29" font-weight="700" fill="#98291f">证</text>
+  </g>
+
+  <line x1="48" y1="218" x2="1152" y2="218" class="rule" />
+</svg>

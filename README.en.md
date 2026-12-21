@@ -1,9 +1,7 @@
-# zResearch
-
-<p><a href="README.md">简体中文</a> | English</p>
+<div align="center">
 
 <a href="https://w-jial03.github.io/zResearch/en/">
-  <img src="docs/assets/readme-banner.svg" alt="zResearch — verifiable research, grounded in evidence" width="100%">
+  <img src="docs/assets/readme-banner.en.svg" alt="zResearch — verifiable research, grounded in evidence" width="100%">
 </a>
 
 <p>
@@ -18,9 +16,18 @@
   </a>
 </p>
 
-A verifiable autonomous research engine with local-project cross-identification. Workflow ID **ZR-WF-001**, current version **1.4.1**.
+<p>
+  <a href="https://w-jial03.github.io/zResearch/en/">Product page</a>
+  · <a href="https://github.com/w-jial03/zResearch/releases">Releases</a>
+  · <a href="CHANGELOG.md">Changelog</a>
+  · <a href="README.md">简体中文</a>
+</p>
 
-> Product page: [zResearch — Verifiable Research](https://w-jial03.github.io/zResearch/en/)
+</div>
+
+---
+
+A verifiable autonomous research engine with local-project cross-identification. Workflow ID **ZR-WF-001**, current version **1.4.1**.
 
 > This is an unofficial community project. It is not affiliated with or endorsed by DeepSeek. DeepSeek Harness is currently supported as a host runtime.
 

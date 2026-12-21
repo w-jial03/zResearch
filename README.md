@@ -1,6 +1,4 @@
-# zResearch
-
-<p><a href="README.en.md">English</a> | 简体中文</p>
+<div align="center">
 
 <a href="https://w-jial03.github.io/zResearch/">
   <img src="docs/assets/readme-banner.svg" alt="zResearch — 可验证的研究，不靠语气，靠证据" width="100%">
@@ -18,9 +16,18 @@
   </a>
 </p>
 
-可验证自动研究与本地项目交叉诊断引擎，工作流编号 **ZR-WF-001**，当前版本 **1.4.1**。
+<p>
+  <a href="https://w-jial03.github.io/zResearch/">在线产品页</a>
+  · <a href="https://github.com/w-jial03/zResearch/releases">Releases</a>
+  · <a href="CHANGELOG.md">更新日志</a>
+  · <a href="README.en.md">English</a>
+</p>
 
-> 在线产品页：[zResearch · 可验证的研究](https://w-jial03.github.io/zResearch/)
+</div>
+
+---
+
+可验证自动研究与本地项目交叉诊断引擎，工作流编号 **ZR-WF-001**，当前版本 **1.4.1**。
 
 > 本项目是非官方社区项目，与 DeepSeek 无隶属关系，也未获得其背书。DeepSeek Harness 是当前支持的运行宿主之一。
 
@@ -168,7 +175,3 @@ rm -rf "$tmp"
 ## 许可证
 
 Apache License 2.0。详见 [`LICENSE`](LICENSE)。贡献者请同时阅读 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
-
-## English version
-
-See [README.en.md](README.en.md).

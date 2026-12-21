@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Center and regroup the README hero, badges, and language links, and add an English banner variant.
+
 ## [1.4.1] - 2026-12-18
 
 ### Fixed
