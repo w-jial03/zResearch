@@ -1,7 +1,7 @@
 {
   "name": "zresearch",
   "version": "1.4.3",
-  "description": "Unofficial DeepSeek Harness plugin for autonomous research and local-project cross-identification (ZR-WF-001 v1.4): provenance-verified snapshots, stage-aware DEEP gates, strict quote/metric grounding, hash-bound BM25 claim audit, AUTH/RCS gates, CamelCase/freq P0 privacy wall, SHA-256 sealing, and a native --dsw-* Workbench UI.",
+  "description": "Verifiable autonomous research and local-project cross-identification engine (ZR-WF-001) for DeepSeek Harness: 3-wave weighted scheduling, deterministic RCS/AUTH gates, SHA-256 provenance snapshots, quote/metric boundary grounding, R1 critic & XDOM transfer, hash-bound BM25 claim audit, P0 privacy fingerprinting, and cryptographic manifest sealing.",
   "type": "module",
   "license": "Apache-2.0",
   "author": {

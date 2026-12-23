@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "zResearch",
-    "description": "Verifiable autonomous research and local-project cross-identification workbench for DSH: 3-wave retrieval, SHA-256 snapshots, quote/metric grounding, P0 privacy wall, and native Web UI."
+    "description": "Verifiable autonomous research & evidence-audit engine (ZR-WF-001): 3-wave weighted scheduling, deterministic RCS/AUTH gating, SHA-256 provenance snapshots, quote/metric boundary grounding, R1 critic, BM25 claim audit, and M2 P0 privacy firewall."
   }
 }

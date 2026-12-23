@@ -59,19 +59,19 @@
   <!-- Bottom Capability Pills -->
   <g transform="translate(56 214)" font-family="'JetBrains Mono', 'PingFang SC', ui-monospace, sans-serif" font-size="12" font-weight="600">
     <rect x="0" y="0" width="136" height="30" rx="8" fill="#ffffff" fill-opacity="0.07" stroke="#93c5fd" stroke-opacity="0.22"/>
-    <text x="68" y="19" text-anchor="middle" fill="#e2e8f0">3 波次加权检索</text>
+    <text x="68" y="19" text-anchor="middle" fill="#e2e8f0">3 波次加权调度</text>
 
     <rect x="148" y="0" width="154" height="30" rx="8" fill="#ffffff" fill-opacity="0.07" stroke="#93c5fd" stroke-opacity="0.22"/>
-    <text x="225" y="19" text-anchor="middle" fill="#e2e8f0">SHA-256 原文快照</text>
+    <text x="225" y="19" text-anchor="middle" fill="#e2e8f0">SHA-256 溯源快照</text>
 
     <rect x="314" y="0" width="166" height="30" rx="8" fill="#ffffff" fill-opacity="0.07" stroke="#93c5fd" stroke-opacity="0.22"/>
-    <text x="397" y="19" text-anchor="middle" fill="#e2e8f0">Q_GRD &amp; Claim Audit</text>
+    <text x="397" y="19" text-anchor="middle" fill="#e2e8f0">Q_GRD &amp; BM25 审计</text>
 
     <rect x="492" y="0" width="144" height="30" rx="8" fill="#ffffff" fill-opacity="0.07" stroke="#93c5fd" stroke-opacity="0.22"/>
-    <text x="564" y="19" text-anchor="middle" fill="#e2e8f0">M2 P0 隐私防火墙</text>
+    <text x="564" y="19" text-anchor="middle" fill="#e2e8f0">P0 隐私指纹墙</text>
 
-    <rect x="648" y="0" width="132" height="30" rx="8" fill="#0080ff" fill-opacity="0.22" stroke="#38bdf8" stroke-opacity="0.45"/>
-    <text x="714" y="19" text-anchor="middle" fill="#7dd3fc">15 Tools · 4 UI 槽位</text>
+    <rect x="648" y="0" width="148" height="30" rx="8" fill="#0080ff" fill-opacity="0.22" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="722" y="19" text-anchor="middle" fill="#7dd3fc">R1 反证 · XDOM 迁移</text>
   </g>
 
   <!-- Right Evidence Verification Card Visual -->
