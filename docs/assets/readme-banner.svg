@@ -37,13 +37,11 @@
   <rect width="1200" height="280" rx="20" fill="url(#glow-r)"/>
   <rect x="1" y="1" width="1198" height="278" rx="19" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.5"/>
 
-  <!-- Left Blue Z Emblem -->
+  <!-- Left Architectural Cobalt Z Emblem -->
   <g transform="translate(56 54)">
-    <rect width="96" height="96" rx="22" fill="url(#icon-bg)" stroke="#93c5fd" stroke-width="1.5"/>
-    <path d="M25.5 25.5 H68.5 C71.8 25.5 73 29.3 70 32 L26 64 C23 66.7 24.2 70.5 27.5 70.5 H70.5"
-      fill="none" stroke="url(#z-grad)" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="25.5" cy="46" r="2.2" fill="#007eff"/>
-    <circle cx="70.5" cy="50" r="2.2" fill="#00aaff"/>
+    <rect width="96" height="96" rx="22" fill="#061021" stroke="#60a5fa" stroke-opacity="0.48" stroke-width="1.5"/>
+    <path d="M20.3 22.4 H75.7 V33.1 L36.3 73.6 H20.3 V66.1 L52.3 33.1 H20.3 Z" fill="url(#z-grad)"/>
+    <polygon points="51.7,62.9 75.7,62.9 75.7,73.6 41.3,73.6" fill="#38bdf8"/>
   </g>
 
   <!-- Title & Tagline -->
