@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing release tag (for example v1.4.1)"
+        description: "Existing release tag (for example v1.4.2)"
         required: true
-        default: "v1.4.1"
+        default: "v1.4.2"
 
 permissions:
   contents: write
@@ -44,8 +44,9 @@ jobs:
           echo "ZRESEARCH_VERSION=${VERSION}" >> "$GITHUB_ENV"
           mkdir -p dist
           (cd packages/zresearch && npm pack --pack-destination ../../dist)
+          cp "dist/zresearch-${VERSION}.tgz" "dist/zresearch.tgz"
           (cd skills && zip -qr "../dist/zresearch-workflow-${VERSION}.zip" zresearch-workflow -x '*__pycache__*' '*.pyc')
-          (cd dist && sha256sum "zresearch-${VERSION}.tgz" "zresearch-workflow-${VERSION}.zip" > SHA256SUMS)
+          (cd dist && sha256sum "zresearch-${VERSION}.tgz" "zresearch.tgz" "zresearch-workflow-${VERSION}.zip" > SHA256SUMS)
 
       - name: Create GitHub Release
         env:
@@ -53,6 +54,7 @@ jobs:
         run: |
           gh release create "${RELEASE_TAG}" \
             "dist/zresearch-${ZRESEARCH_VERSION}.tgz" \
+            "dist/zresearch.tgz" \
             "dist/zresearch-workflow-${ZRESEARCH_VERSION}.zip" \
             dist/SHA256SUMS \
             --repo "${GITHUB_REPOSITORY}" \

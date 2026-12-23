@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "zResearch",
-    "description": "Autonomous evidence-grounded research and local-project cross-identification for DeepSeek Harness, with source snapshots, citation checks, and SHA-256 sealing."
+    "description": "Verifiable autonomous research and local-project cross-identification workbench for DSH: 3-wave retrieval, SHA-256 snapshots, quote/metric grounding, P0 privacy wall, and native Web UI."
   }
 }

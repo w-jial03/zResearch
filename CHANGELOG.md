@@ -2,12 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
-## [Unreleased]
+## [1.4.2] - 2026-12-23
 
 ### Changed
 
-- Center and regroup the README hero, badges, and language links, and add an English banner variant.
-- Add a 180×180 PNG app icon for the plugin marketplace.
+- Redesign the plugin icon (`icon.svg`, `icon-180.png`, `favicon.svg`) with a vibrant tech-blue geometric Z emblem.
+- Redesign the GitHub Pages landing page, README banners, root bilingual READMEs, and the DSH in-app plugin detail page (`packages/zresearch/README.md` & locales).
+- Add sanitized workbench and sealed-report screenshots with `packages/zresearch/screenshots.json` for `dsh-market` detail pages.
+- Include `icon-180.png`, `screenshots.json`, `assets/`, and `author` metadata in `packages/zresearch/package.json`.
+- Attach an unversioned `zresearch.tgz` alongside the versioned tarball in GitHub Releases so `releases/latest/download/zresearch.tgz` remains stable across upgrades.
 
 ## [1.4.1] - 2026-12-18
 

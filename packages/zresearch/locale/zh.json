@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "zResearch",
-    "description": "面向 DeepSeek Harness 的可验证自动研究与本地项目交叉诊断，支持原文快照、引用核验与 SHA-256 封签。"
+    "description": "可验证自动研究与本地项目交叉诊断工作台：三波次加权检索、SHA-256 原文快照、引文/指标核验、P0 隐私防泄露与原生明暗 Web UI。"
   }
 }

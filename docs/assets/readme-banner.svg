@@ -1,30 +1,108 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 236" role="img" aria-label="zResearch — 可验证的研究，不靠语气，靠证据。ZR-WF-001 工作流">
-  <style>
-    text { fill: #171512; }
-    .mono { font-family: "JetBrains Mono", "SF Mono", Consolas, "Liberation Mono", monospace; letter-spacing: .13em; }
-    .serif { font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, Georgia, serif; }
-    .wordmark { font-family: Georgia, "Times New Roman", "Noto Serif CJK SC", serif; font-size: 122px; font-weight: 700; letter-spacing: -6px; }
-    .tagline { font-size: 27px; }
-    .small { font-size: 10px; letter-spacing: .13em; fill: #635c50; }
-    .red { fill: #98291f; }
-    .rule { stroke: #171512; stroke-width: 1; fill: none; }
-  </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-label="zResearch — 可验证的自动研究，不靠语气，靠证据">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#061021"/>
+      <stop offset="52%" stop-color="#0a1c3b"/>
+      <stop offset="100%" stop-color="#07224d"/>
+    </linearGradient>
+    <radialGradient id="glow-l" cx="16%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#0080ff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0080ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-r" cx="88%" cy="22%" r="38%">
+      <stop offset="0%" stop-color="#00c2ff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#00c2ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="icon-bg" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e3f0ff"/>
+    </linearGradient>
+    <linearGradient id="z-grad" x1="18" y1="20" x2="78" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#004de0"/>
+      <stop offset="50%" stop-color="#0080ff"/>
+      <stop offset="100%" stop-color="#00b7ff"/>
+    </linearGradient>
+    <linearGradient id="accent-text" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#60a5fa" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
 
-  <rect width="1200" height="236" fill="#f5f0e6" />
-  <line x1="48" y1="34" x2="1152" y2="34" class="rule" />
+  <rect width="1200" height="280" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="280" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="280" rx="20" fill="url(#glow-l)"/>
+  <rect width="1200" height="280" rx="20" fill="url(#glow-r)"/>
+  <rect x="1" y="1" width="1198" height="278" rx="19" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.5"/>
 
-  <text x="50" y="26" class="mono small">ZR-WF-001</text>
-  <text x="600" y="26" text-anchor="middle" class="mono small">A JOURNAL OF VERIFIABLE RESEARCH</text>
-  <text x="1150" y="26" text-anchor="end" class="mono small">DEEPSEEK HARNESS PLUGIN</text>
-
-  <text x="47" y="155" class="wordmark">zResearch</text>
-
-  <text x="51" y="205" class="serif tagline">可验证的研究，<tspan class="red">不靠语气，靠证据。</tspan></text>
-
-  <g transform="translate(1100 48) rotate(-4)">
-    <rect width="58" height="58" fill="none" stroke="#98291f" stroke-width="2" />
-    <text x="29" y="39" text-anchor="middle" class="serif" font-size="29" font-weight="700" fill="#98291f">证</text>
+  <!-- Left Blue Z Emblem -->
+  <g transform="translate(56 54)">
+    <rect width="96" height="96" rx="22" fill="url(#icon-bg)" stroke="#93c5fd" stroke-width="1.5"/>
+    <path d="M25.5 25.5 H68.5 C71.8 25.5 73 29.3 70 32 L26 64 C23 66.7 24.2 70.5 27.5 70.5 H70.5"
+      fill="none" stroke="url(#z-grad)" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="25.5" cy="46" r="2.2" fill="#007eff"/>
+    <circle cx="70.5" cy="50" r="2.2" fill="#00aaff"/>
   </g>
 
-  <line x1="48" y1="218" x2="1152" y2="218" class="rule" />
+  <!-- Title & Tagline -->
+  <g transform="translate(178 62)">
+    <rect x="0" y="0" width="234" height="24" rx="12" fill="#0080ff" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.38"/>
+    <text x="14" y="16" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600" fill="#7dd3fc" letter-spacing="0.08em">ZR-WF-001 · DEEPSEEK HARNESS</text>
+
+    <text x="0" y="78" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="56" font-weight="800" fill="#ffffff" letter-spacing="-0.03em">zResearch</text>
+
+    <text x="2" y="114" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="500" fill="#cbd5e1">
+      可验证的自动研究，<tspan fill="url(#accent-text)" font-weight="700">不靠语气，靠证据。</tspan>
+    </text>
+  </g>
+
+  <!-- Bottom Capability Pills -->
+  <g transform="translate(56 214)" font-family="'JetBrains Mono', 'PingFang SC', ui-monospace, sans-serif" font-size="12" font-weight="600">
+    <rect x="0" y="0" width="136" height="30" rx="8" fill="#ffffff" fill-opacity="0.07" stroke="#93c5fd" stroke-opacity="0.22"/>
+    <text x="68" y="19" text-anchor="middle" fill="#e2e8f0">3 波次加权检索</text>
+
+    <rect x="148" y="0" width="154" height="30" rx="8" fill="#ffffff" fill-opacity="0.07" stroke="#93c5fd" stroke-opacity="0.22"/>
+    <text x="225" y="19" text-anchor="middle" fill="#e2e8f0">SHA-256 原文快照</text>
+
+    <rect x="314" y="0" width="166" height="30" rx="8" fill="#ffffff" fill-opacity="0.07" stroke="#93c5fd" stroke-opacity="0.22"/>
+    <text x="397" y="19" text-anchor="middle" fill="#e2e8f0">Q_GRD &amp; Claim Audit</text>
+
+    <rect x="492" y="0" width="144" height="30" rx="8" fill="#ffffff" fill-opacity="0.07" stroke="#93c5fd" stroke-opacity="0.22"/>
+    <text x="564" y="19" text-anchor="middle" fill="#e2e8f0">M2 P0 隐私防火墙</text>
+
+    <rect x="648" y="0" width="132" height="30" rx="8" fill="#0080ff" fill-opacity="0.22" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="714" y="19" text-anchor="middle" fill="#7dd3fc">15 Tools · 4 UI 槽位</text>
+  </g>
+
+  <!-- Right Evidence Verification Card Visual -->
+  <g transform="translate(866 44)">
+    <rect width="280" height="194" rx="14" fill="#091529" fill-opacity="0.86" stroke="#38bdf8" stroke-opacity="0.26"/>
+    <circle cx="20" cy="20" r="4" fill="#38bdf8"/>
+    <text x="32" y="24" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#93c5fd" letter-spacing="0.06em">V1 VERIFICATION GATE</text>
+    <rect x="202" y="10" width="62" height="20" rx="6" fill="#10b981" fill-opacity="0.18" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="233" y="23.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#6ee7b7">SEALED</text>
+
+    <line x1="16" y1="40" x2="264" y2="40" stroke="#60a5fa" stroke-opacity="0.16"/>
+
+    <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">
+      <text x="18" y="64" fill="#94a3b8">AUTH / RCS</text>
+      <text x="262" y="64" text-anchor="end" fill="#f8fafc" font-weight="700">9.33 / 10</text>
+      <rect x="18" y="72" width="244" height="5" rx="2.5" fill="#1e293b"/>
+      <rect x="18" y="72" width="224" height="5" rx="2.5" fill="#0088ff"/>
+
+      <text x="18" y="100" fill="#94a3b8">Q_GRD QUOTE MATCH</text>
+      <text x="262" y="100" text-anchor="end" fill="#7dd3fc" font-weight="700">100.0%</text>
+      <rect x="18" y="108" width="244" height="5" rx="2.5" fill="#1e293b"/>
+      <rect x="18" y="108" width="244" height="5" rx="2.5" fill="#00b4ff"/>
+
+      <text x="18" y="136" fill="#94a3b8">CITE_PREC (DEEP)</text>
+      <text x="262" y="136" text-anchor="end" fill="#6ee7b7" font-weight="700">96.4% PASS</text>
+      <rect x="18" y="144" width="244" height="5" rx="2.5" fill="#1e293b"/>
+      <rect x="18" y="144" width="234" height="5" rx="2.5" fill="#34d399"/>
+
+      <text x="18" y="176" font-size="10" fill="#64748b">SHA-256: f83e2d44a6ef...62fa</text>
+    </g>
+  </g>
 </svg>

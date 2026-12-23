@@ -1,23 +1,27 @@
 <div align="center">
 
 <a href="https://w-jial03.github.io/zResearch/en/">
-  <img src="docs/assets/readme-banner.en.svg" alt="zResearch — verifiable research, grounded in evidence" width="100%">
+  <img src="docs/assets/readme-banner.en.svg" alt="zResearch — Verifiable Autonomous Research, Grounded in Evidence" width="100%">
 </a>
+
+<br>
 
 <p>
   <a href="https://github.com/w-jial03/zResearch/releases">
-    <img alt="Latest release" src="https://img.shields.io/github/v/release/w-jial03/zResearch?style=flat-square&amp;sort=semver">
+    <img alt="Latest release" src="https://img.shields.io/github/v/release/w-jial03/zResearch?style=flat-square&amp;color=007dff&amp;sort=semver">
   </a>
   <a href="https://github.com/w-jial03/zResearch/actions/workflows/ci.yml">
     <img alt="CI" src="https://img.shields.io/github/actions/workflow/status/w-jial03/zResearch/ci.yml?branch=main&amp;style=flat-square">
   </a>
+  <img alt="Zero Dependencies" src="https://img.shields.io/badge/dependencies-0-0088ff?style=flat-square">
   <a href="LICENSE">
-    <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square">
+    <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-0ea5e9?style=flat-square">
   </a>
 </p>
 
 <p>
-  <a href="https://w-jial03.github.io/zResearch/en/">Product page</a>
+  <a href="https://w-jial03.github.io/zResearch/en/"><strong>Product Page</strong></a>
+  · <a href="https://w-jial03.github.io/zResearch/preview.html">Interactive UI Preview</a>
   · <a href="https://github.com/w-jial03/zResearch/releases">Releases</a>
   · <a href="README.md">简体中文</a>
 </p>
@@ -26,38 +30,67 @@
 
 ---
 
-A verifiable autonomous research engine with local-project cross-identification. Workflow ID **ZR-WF-001**, current version **1.4.1**.
+**zResearch** (workflow `ZR-WF-001`) is a **verifiable autonomous research and local-project cross-identification engine** for **DeepSeek Harness (DSH)**.
 
-> This is an unofficial community project. It is not affiliated with or endorsed by DeepSeek. DeepSeek Harness is currently supported as a host runtime.
+Typical AI search stitches snippets into confident prose. **zResearch captures every source into a content-addressed SHA-256 snapshot first, enforces computable grounding and citation gates on every quote, metric, and local code line, fails loudly if gates are missed, and seals the final deliverables with a tamper-evident manifest.**
 
-## Two delivery forms
+> This is an unofficial community project. It is not affiliated with or endorsed by DeepSeek.
 
-| Form | Location | Use case | Entry point |
-| --- | --- | --- | --- |
-| Native DSH plugin | [`packages/zresearch`](packages/zresearch/README.md) | Use native `zr_*` tools and the web workbench directly inside DeepSeek Harness | Install the offline `.tgz` package |
-| Portable Agent Skill | [`skills/zresearch-workflow`](skills/zresearch-workflow/SKILL.md) | Any agent runtime that supports Skills and sub-agents; no third-party dependencies | Read `SKILL.md` |
+## Workbench & Deliverable Preview
 
-Both forms share the same ZR-WF-001 methodology and 466 cross-domain starter sources, but have different entry points:
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/screenshots/workbench-setup.png" alt="Pre-Flight 6-setting setup and 3-wave weighting" width="100%">
+      <br><sub><b>Setup &amp; Launch</b>: read-only 6-setting Pre-Flight, 3-tier stage weighting, and automatic M1/M2 routing</sub>
+    </td>
+    <td width="50%">
+      <img src="docs/assets/screenshots/workbench-progress.png" alt="Wave progress, KPI gates, and SHA-256 manifest audit" width="100%">
+      <br><sub><b>Wave Progress &amp; Audit</b>: live C_COV / D_UTIL / P_VAL tracking and offline SHA-256 manifest checks</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/screenshots/sealed-report.png" alt="Interactive engineering spec sheet with evidence drawer" width="100%">
+      <br><sub><b>Interactive Spec Sheet</b>: click any <code>[S2-001]</code> badge to inspect verbatim quotes, metrics, and snapshot hash</sub>
+    </td>
+    <td width="50%">
+      <img src="docs/assets/screenshots/workbench-dark.png" alt="Native dark theme and DEEP Wave 4 scheduling" width="100%">
+      <br><sub><b>Native Light &amp; Dark UI</b>: 100% inherits DSH <code>--dsw-*</code> tokens with automatic DEEP R1 critic follow-up</sub>
+    </td>
+  </tr>
+</table>
 
-- The DSH plugin exposes native tools and is recommended for DeepSeek Harness users.
-- The portable Skill uses a Python 3.6+ local CLI and is suitable for agents outside DSH.
+---
 
-## Quick start
+## Why zResearch?
 
-### DSH plugin
+| Common AI Research Failure | zResearch Engineering Guarantee |
+| --- | --- |
+| **Hallucinated citations & numbers** | Full pages are stored as **SHA-256 snapshots**; quotes require `Q_GRD ≥ 90%` verbatim match and metrics require numeric-boundary + local-context co-occurrence |
+| **Low-trust blogs polluting conclusions** | Built-in **466 cross-domain authoritative starter seeds**, engine-computed `RCS` with an independent `AUTH ≥ 5.5` gate, and canonical URL deduplication |
+| **Deep reads ignored during synthesis** | Enforces deep-read utilization `D_UTIL ≥ 80%` and citation coverage `C_COV ≥ 65%` |
+| **Unchallenged DEEP conclusions** | `DEEP` runs auto-schedule **R1 critic follow-up**, optional **XDOM cross-domain transfer**, and hash-bound BM25 **Claim Audit** (`CITE_PREC ≥ 85%`) |
+| **Generic advice disconnected from code** | Pointing to a local repo activates **M2 cross-identification** behind a **P0 privacy firewall**, validating every cited local line (`P_VAL = 1.00`) |
 
-Download the offline package from GitHub Releases, or build it from source with `npm pack`:
+---
 
-[Download v1.4.1](https://github.com/w-jial03/zResearch/releases/download/v1.4.1/zresearch-1.4.1.tgz) · [All releases](https://github.com/w-jial03/zResearch/releases)
+## Quick Start
+
+### Option 1: DSH Native Plugin (Recommended · Zero Dependencies)
+
+Install from **DSH Plugin Market**, or add the Release package via CLI:
 
 ```bash
-dsh plugin --profile web add ./zresearch-1.4.1.tgz
+dsh plugin --profile web add https://github.com/w-jial03/zResearch/releases/latest/download/zresearch.tgz
 dsh web
 ```
 
-The offline package includes `cordis.patch.yml` and the built `lib/`. Once npm publication is available, you can use `dsh plugin --profile web add zresearch`; the Release package is currently recommended.
+> Automatically mounts **15 native `zr_*` tools**, the bundled **`zresearch` Skill**, and **4 native Web UI slots** — zero manual config.
+> Once published on npm, you can also run `dsh plugin --profile web add zresearch`.
 
-For local development from source:
+<details>
+<summary>Local development from source</summary>
 
 ```bash
 cd packages/zresearch
@@ -67,110 +100,64 @@ dsh plugin --profile web add .
 dsh web
 ```
 
-### Portable Skill
+</details>
 
-Copy `skills/zresearch-workflow/` into your agent's skills directory, or let the agent read its `SKILL.md` directly. The Skill does not depend on DSH and requires only Python 3.6+ and a working retrieval capability.
+### Option 2: Portable Agent Skill (DSH-Free)
 
-> Every run starts with a strictly read-only, six-item Pre-Flight checklist. Only after confirmation is `.zresearch/run_<id>/` created and research started. Check the workspace mode before confirming: an empty directory selects M1 domain research; a non-empty project directory selects M2 local-project cross-identification.
+Copy [`skills/zresearch-workflow/`](skills/zresearch-workflow/SKILL.md) into any Skill-capable agent runtime. Requires only Python 3.6+ with zero third-party packages.
 
-## Two operating modes
+---
 
-| Mode | Trigger | Reads local files? | Output |
+## Dual Operating Modes
+
+| Mode | Trigger | Reads Local Files | Deliverables (Fixed 3-File Package + Seal) |
 | --- | --- | --- | --- |
-| **M1** | Leave the workspace empty, or point it at an empty directory | No | Part I domain research + Part III evidence appendix |
-| **M2** | Point the workspace at a non-empty project directory | Yes, after a P0 privacy check | Part I + Part II project evolution recommendations + Part III evidence appendix |
+| **M1 · Domain Research** | Empty workspace field or empty directory | **No** | Part I Domain Report + Part III Evidence Appendix + `manifest.json` |
+| **M2 · Project Cross-ID** | Non-empty local project path | **Yes** (P0 privacy wall) | Part I + **Part II Project Recommendations** + Part III + `manifest.json` |
 
-## Compatibility
+---
 
-| Component | Verified environment | Notes |
+## Computable Verification Gates
+
+| Gate | Definition | Threshold |
 | --- | --- | --- |
-| DSH plugin | DSH `0.3.0-rc.2`, Node `24.13.1` | `package.json` declares `engines.dsh: ^0.3.0-rc.2` |
-| Python Skill | Python `3.6.8` | No third-party dependencies |
-| Core tests | Plugin `npm test`; Skill `preflight` | Both run locally without external model calls |
+| **`RCS` / `AUTH`** | `0.45·REL + 0.35·AUTH + 0.20·REC` (deterministic) | `AUTH ≥ 5.5` and `RCS ≥ 5.0` |
+| **`Q_GRD`** | Verbatim quote match against SHA-256 snapshot + metric context | `≥ 90%` |
+| **`D_UTIL`** | Cited DEEP cards / total DEEP cards | `≥ 80%` |
+| **`C_COV`** | Substantive sentences backed by evidence citations | `≥ 65%` |
+| **`CITE_PREC`** | `(SUPPORTED + 0.5×PARTIAL) / audited claims` (auto-stales on edit) | `≥ 85%` & `0 UNSUPPORTED` (DEEP) |
+| **`P_VAL`** | Local file existence and real line-range validation | `1.00` (M2) |
 
-The DSH runtime will continue to evolve. After upgrading DSH, run the plugin tests first, then update `engines.dsh` and this compatibility table.
+See the [System Plan](docs/assets/system-plan.svg), [Stage Operator](docs/assets/stage-operator.svg), and [Plugin README](packages/zresearch/README.md).
 
-## Core capabilities
+---
 
-- Three-wave weighted research: `CORE → SUPPORT → SCAN`, with a configurable concurrency ceiling.
-- Provenance-bound snapshots: captured full text is stored as SHA-256 snapshots, and every quote must match the snapshot text.
-- Strict quote and metric grounding: quote grounding, numeric boundaries, and local-context checks.
-- DEEP enhancements: automatic R1 critic follow-up, optional XDOM cross-domain mechanism transfer, and an independent Claim Audit.
-- M2 local-project cross-identification: filename and content-level P0 privacy walls, with line-bounded local fact validation.
-- Computable sealing gates: RCS / AUTH, Q_GRD, D_UTIL, C_COV, CITE_PREC, and X1 P_VAL are all evaluated explicitly in V1.
-- Fixed three-file delivery: `report.html`, `report.md`, and `README.md`, sealed with `manifest.json`.
+## Security & Privacy
 
-See the [plugin README](packages/zresearch/README.md) and the [Skill protocol](skills/zresearch-workflow/SKILL.md) for details. The detailed component documentation is currently available in Chinese.
+- **M1 never scans local files.** **M2 runs content-level P0 privacy checks** before outbound queries and fetches to block private filenames, `CamelCase` identifiers, internal domains, and secret patterns.
+- `.zresearch/` may contain local paths and captured web snapshots — **do not commit it to Git** or share it untrusted.
+- Report vulnerabilities privately per [`SECURITY.md`](SECURITY.md).
 
-## Design and algorithms
+---
 
-Two design plates redrawn from the archived engineering blueprint:
-
-- [System plan](docs/assets/system-plan.svg): inputs, Pre-Flight, three waves, evidence base, synthesis, and sealing.
-- [Stage operator](docs/assets/stage-operator.svg): R0 seeds, RCS / AUTH, SHA-256 snapshots, Q_GRD, and D1 evidence cards.
-
-The full design, algorithm ledger, and interactive preview are on the [product page](https://w-jial03.github.io/zResearch/en/).
-
-## Security and privacy
-
-- M1 does not read local files from the workspace. M2 reads the local project to build its `D2` profile, but local sensitive identifiers matched by P0 checks are not sent to public networks.
-- `zr_web_capture` and outbound queries pass a content-level P0 privacy check. This does not replace the host's own permissions, network, and approval controls.
-- `.zresearch/` can contain local paths, project excerpts, and third-party full-text snapshots. **Do not commit it to Git**, and do not share it with untrusted parties.
-- Demo media in the public repository must use an independent demo workspace or be fully redacted. Do not include screenshots or recordings with real names, employee IDs, internal paths, other workspaces, or internal project names.
-- For vulnerabilities, follow [`SECURITY.md`](SECURITY.md) and use GitHub Security Advisories rather than a public issue.
-
-## Repository layout
+## Repository Layout & Verification
 
 ```text
 zResearch/
-├── packages/
-│   └── zresearch/            # DSH plugin package
-├── skills/
-│   └── zresearch-workflow/   # Portable Agent Skill
-├── docs/                     # Product page, design plates, release checklist
-├── .github/workflows/        # CI
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── SECURITY.md
-├── LICENSE
-└── README.md
+├── packages/zresearch/        # Native DSH plugin (0 deps, 15 tools, 4 UI slots)
+├── skills/zresearch-workflow/ # Portable Python 3.6+ Agent Skill
+├── docs/                      # Product page, blueprints, release checklist
+└── .github/workflows/         # CI and release automation
 ```
-
-## Development and verification
 
 ```bash
-# Plugin (from the repository root)
-npm test
-npm run build
+npm test            # Engine, snapshot tamper detection, HTTP routes, UI slots
+npm run build       # Rebuild packages/zresearch/lib/client.js
 npm run build:preview
-
-# Skill
-cd skills/zresearch-workflow
-python3 - <<'PY'
-from pathlib import Path
-for path in Path("scripts").glob("*.py"):
-    compile(path.read_text(encoding="utf-8"), str(path), "exec")
-PY
-tmp="$(mktemp -d)"
-python3 scripts/zr_engine.py preflight --workspace "$tmp" --topic "evidence grounded research"
-rm -rf "$tmp"
 ```
 
-`lib/client.js` and `preview_ui.html` are generated files. After changing `src/client/`, rebuild and commit them.
+Verified on DSH `0.3.0-rc.2` · Node `20 / 24` · Python `3.6+`.
 
-The full CI also verifies generated-file synchronization, Skill init collision protection, and shared source-directory synchronization.
+## License & Contributing
 
-## Contributing
-
-- Bugs and feature ideas: open a [GitHub Issue](https://github.com/w-jial03/zResearch/issues).
-- Code contributions: fork the repository and open a Pull Request; read [CONTRIBUTING.md](CONTRIBUTING.md) first.
-- Security reports: follow [SECURITY.md](SECURITY.md) and report privately through Security Advisories.
-- No CLA is required; contributions are licensed under Apache-2.0.
-
-## Maintenance and releases
-
-Before a release, complete [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md), including naming consistency, privacy scanning, tests, release assets, and npm publication conditions.
-
-## License
-
-Apache License 2.0. See [`LICENSE`](LICENSE). Contributors should also read [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Apache License 2.0 ([`LICENSE`](LICENSE)). Issues and PRs welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md).

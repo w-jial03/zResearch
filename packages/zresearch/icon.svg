@@ -1,7 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="zResearch">
-  <rect width="64" height="64" rx="14" fill="#0f172a"/>
-  <path d="M17 19h30L20 45h27" fill="none" stroke="#f8fafc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="22" cy="19" r="4" fill="#38bdf8"/>
-  <circle cx="42" cy="45" r="4" fill="#38bdf8"/>
-  <path d="M38 18h10v10" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="zResearch">
+  <defs>
+    <linearGradient id="zr-bg" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#f3f8ff"/>
+      <stop offset="100%" stop-color="#e3f0ff"/>
+    </linearGradient>
+    <linearGradient id="zr-z-grad" x1="36" y1="36" x2="144" y2="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#004de0"/>
+      <stop offset="48%" stop-color="#0080ff"/>
+      <stop offset="100%" stop-color="#00b7ff"/>
+    </linearGradient>
+    <linearGradient id="zr-spark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#007dff"/>
+      <stop offset="100%" stop-color="#00c4ff"/>
+    </linearGradient>
+    <filter id="zr-drop" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0068e8" flood-opacity="0.20"/>
+    </filter>
+  </defs>
+
+  <rect x="4" y="4" width="172" height="172" rx="38" fill="url(#zr-bg)" stroke="#c7e0ff" stroke-width="2.5"/>
+
+  <g filter="url(#zr-drop)">
+    <path
+      d="M48 48 H128 C134 48 136 55 131 60 L49 120 C44 125 46 132 52 132 H132"
+      fill="none"
+      stroke="url(#zr-z-grad)"
+      stroke-width="23"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <circle cx="48" cy="86" r="7" fill="url(#zr-spark)" fill-opacity="0.20"/>
+  <circle cx="48" cy="86" r="3.4" fill="#007eff"/>
+  <circle cx="132" cy="94" r="7" fill="url(#zr-spark)" fill-opacity="0.20"/>
+  <circle cx="132" cy="94" r="3.4" fill="#00aaff"/>
 </svg>
