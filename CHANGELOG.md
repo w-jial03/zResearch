@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.4.3] - 2026-12-23
+
+### Changed
+
+- Redesign the plugin icon (`icon.svg`, `icon-180.png`, `favicon.svg`) and README banners with a precision obsidian metallic-blue architectural Z emblem.
+- Replace the second preview demo topic and refresh all workbench screenshots for `v1.4.3`.
+
 ## [1.4.2] - 2026-12-23
 
 ### Changed

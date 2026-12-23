@@ -1,6 +1,6 @@
 {
   "name": "zresearch",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "private": true,
   "description": "Monorepo for the zResearch ZR-WF-001 plugin and portable Agent Skill.",
   "license": "Apache-2.0",
